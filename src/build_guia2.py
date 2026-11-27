@@ -830,12 +830,14 @@ document.addEventListener('DOMContentLoaded', () => {
 """
 
 
-def money_input(id_, tab, mode="travelers", nights=None, rooms=None, placeholder="0,00"):
+def money_input(id_, tab, mode="travelers", nights=None, rooms=None, placeholder="0,00", value=None):
     extra = ""
     if nights is not None:
         extra += f' data-nights="{nights}"'
     if rooms is not None:
         extra += f' data-rooms="{rooms}"'
+    if value is not None:
+        extra += f' value="{value}"'
     return (f'<input class="money" id="in-{id_}" data-id="{id_}" data-tab="{tab}" data-mode="{mode}"{extra} '
             f'type="number" min="0" step="0.01" inputmode="decimal" placeholder="{placeholder}">')
 
@@ -1227,9 +1229,41 @@ def main():
 </section>
 
 <section role="tabpanel" id="tab-hoteis">
-  <h2>Hospedagens<span class="sub">Pequim em Dongzhimen; nas demais cidades, os 3 melhores da pesquisa por nota e volume de avaliações.</span></h2>
+  <h2>Hospedagens<span class="sub">Pequim está reservado (Dongsi); nas demais cidades, os 3 melhores da pesquisa por nota e volume de avaliações.</span></h2>
 
-  <h3>Pequim · sugestões</h3>
+  <h3>Pequim · reservado</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Item</th><th>Detalhe</th></tr></thead>
+    <tbody>
+      <tr><td><b>Hotel</b></td><td>Happy Dragon Alley Hotel Beijing Tian An Men Forbidden City<br>
+        <span class="fine">No. 78 Dongsi Jiutiao, Dongcheng, Beijing 100007 · +86 156 5288 9831 · Wi-Fi grátis, sem estacionamento</span></td></tr>
+      <tr><td><b>Reserva</b></td><td>Confirmação <b>6094.687.615</b> · PIN 6666 · em nome de Isaac Pipano, 4 hóspedes</td></tr>
+      <tr><td><b>Datas</b></td><td><b>30/12/2026 → 06/01/2027</b> · 6 noites<br>
+        <span class="fine">Check-in 14:00–23:30 · check-out até 12:00 — o CA898 chega às 18:45 do dia 30</span></td></tr>
+      <tr><td><b>Quartos</b></td><td>2 × Superior Twin (2 camas de solteiro), 2 hóspedes cada<br>
+        <span class="fine">Pedido especial registrado: um dos quartos com cama de casal — <b>não confirmado</b> pela propriedade.
+        A tarifa vem marcada como “Café Gratuito”: confirmar com o hotel se isso é café da manhã ou só café/chá.</span></td></tr>
+      <tr><td><b>Preço</b></td><td><b>R$ 5.852,72</b> (CNY 6.796,68) · R$ 487,73 por quarto/noite · R$ 1.463,18 por pessoa</td></tr>
+      <tr><td><b>Cancelamento</b></td><td>Não reembolsável: cancelar, alterar ou não comparecer custa <b>100% da reserva</b></td></tr>
+      <tr><td><b>Pendência</b></td><td>O hotel pede pré-pagamento por transferência bancária e entra em contato por e-mail após a reserva — confirmar que o remetente é a propriedade antes de transferir.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hint">Se o casal quiser a cama de casal, o jeito é escrever para o hotel (+86 156 5288 9831) citando a confirmação 6094.687.615
+  com antecedência — na categoria reservada, o pedido é só uma preferência.</div>
+
+  <h3>Valores por cidade</h3>
+  <p class="fine">Preencha a diária por quarto. O cálculo usa as noites de cada cidade e 2 quartos — o rateio é dividido pelo número de viajantes definido na aba Passagens aéreas.
+  Pequim já vem com a diária da reserva fechada: R$ 487,73 × 6 noites × 2 quartos = <b>R$ 5.852,76</b> (a reserva custou R$ 5.852,72). O “6 + 1” é a última noite em Pequim
+  (25 → 26/01, antes do voo das 02:45), que ainda não está reservada e por isso não entra na conta.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Cidade</th><th>Noites</th><th>Diária / quarto</th><th class="num">Subtotal</th><th class="num">Por pessoa</th></tr></thead>
+    <tbody>
+      {"".join(f'<tr><td><b>{c["emoji"]} {c["nome"]}</b></td><td>{("6 + 1" if c["id"] == "pequim" else c["noites"])}</td><td>{money_input("hot-" + c["id"], "hoteis", "nights", 6 if c["id"] == "pequim" else c["noites"], 2, value=487.73 if c["id"] == "pequim" else None)}</td><td class="num subtotal" id="sub-hot-{c["id"]}">R$ 0,00</td><td class="num perperson" id="per-hot-{c["id"]}">R$ 0,00 /pessoa</td></tr>' for c in CIDADES)}
+    </tbody>
+  </table></div>
+  <div class="totbar"><span class="lbl">Total hospedagem</span><b id="tot-hoteis">R$ 0,00</b></div>
+
+  <h3>Pequim · alternativas consideradas</h3>
   <div class="tw"><table>
     <thead><tr><th>Opção</th><th>Nota</th><th>Por que serve para 4</th></tr></thead>
     <tbody>
@@ -1242,17 +1276,8 @@ def main():
     </tbody>
   </table></div>
 
-  <h3>Valores por cidade</h3>
-  <p class="fine">Preencha a diária por quarto. O cálculo usa as noites de cada cidade e 2 quartos — o rateio é dividido pelo número de viajantes definido na aba Passagens aéreas.</p>
-  <div class="tw"><table>
-    <thead><tr><th>Cidade</th><th>Noites</th><th>Diária / quarto</th><th class="num">Subtotal</th><th class="num">Por pessoa</th></tr></thead>
-    <tbody>
-      {"".join(f'<tr><td><b>{c["emoji"]} {c["nome"]}</b></td><td>{c["noites"]}</td><td>{money_input("hot-" + c["id"], "hoteis", "nights", c["noites"], 2)}</td><td class="num subtotal" id="sub-hot-{c["id"]}">R$ 0,00</td><td class="num perperson" id="per-hot-{c["id"]}">R$ 0,00 /pessoa</td></tr>' for c in CIDADES)}
-    </tbody>
-  </table></div>
-  <div class="totbar"><span class="lbl">Total hospedagem</span><b id="tot-hoteis">R$ 0,00</b></div>
-
-  <a class="btn" href="https://www.booking.com/searchresults.pt-br.html?ss=Dongzhimen%2C+Pequim&checkin=2026-12-30&checkout=2027-01-06&group_adults=4&no_rooms=2" target="_blank" rel="noopener">Pequim · preços</a>
+  <a class="btn" href="https://secure.booking.com/myreservations.pt-br.html" target="_blank" rel="noopener">Reserva 6094.687.615</a>
+  <a class="btn ghost" href="{gmaps('Happy Dragon Alley Hotel Beijing Tian An Men Forbidden City')}" target="_blank" rel="noopener">Hotel no mapa</a>
   <a class="btn ghost" href="https://www.airbnb.com.br/s/Beijing--China/homes?checkin=2026-12-30&checkout=2027-01-06&adults=4" target="_blank" rel="noopener">Apartamentos inteiros</a>
   <p class="fine" style="margin-top:10px">Em janeiro, dois critérios eliminam opções ruins: aquecimento funcionando e no máximo 10 minutos a pé do metrô.</p>
 </section>
