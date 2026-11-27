@@ -72,6 +72,8 @@ figcaption{font-size:11.5px;color:var(--muted);margin-top:6px}
 /* ---------- tabelas ---------- */
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin:12px 0;background:var(--surface)}
 .tw table{min-width:620px}
+.tw.trens table{min-width:820px}
+.tw.trens td:first-child b{white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 th{background:#f8f9fb;text-align:left;padding:10px 12px;font-size:11.5px;letter-spacing:.04em;
   text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--line)}
@@ -676,60 +678,78 @@ table.trad tbody tr:hover td{background:#f4f8fb}
 </section>
 
 <section role="tabpanel" id="tab-trens">
-  <h2>Trens internos<span class="sub">Todos os trechos são de trem-bala. Comprar no Trip.com (aceita cartão internacional) ou no 12306.</span></h2>
-  <div class="tw"><table>
-    <thead><tr><th>Trecho</th><th>Data</th><th>Duração</th><th>Por pessoa</th><th class="num">Subtotal (4)</th><th class="num">Por pessoa</th></tr></thead>
+  <h2>Trens internos<span class="sub">Dez trechos na variante A (Zhangjiajie), todos de trem-bala. Tarifas de segunda classe; comprar no Trip.com (aceita cartão internacional) ou no 12306.</span></h2>
+  <div class="tw trens"><table>
+    <thead><tr><th>Trecho</th><th>Data</th><th>Duração</th><th class="num">2ª classe (¥)</th><th>Por pessoa (R$)</th><th class="num">Subtotal (4)</th></tr></thead>
     <tbody><tr>
-          <td><b>Pequim → Datong</b><br><span class="fine">venda abre ~21/12/2026</span></td>
-          <td>06/01</td><td>1h45</td>
-          <td><input class="money" id="in-trem1" data-id="trem1" data-tab="trens" data-mode="travelers" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></td>
+          <td><b>Pequim → Datong</b><br><span class="fine">venda abre 22/12/2026</span></td>
+          <td>06/01</td><td>1h50</td>
+          <td class="num">¥ 170</td>
+          <td><input class="money" id="in-trem1" data-id="trem1" data-tab="trens" data-mode="travelers" value="148.19" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></td>
           <td class="num subtotal" id="sub-trem1">R$ 0,00</td>
-          <td class="num perperson" id="per-trem1">—</td>
         </tr><tr>
-          <td><b>Datong → Pingyao</b><br><span class="fine">venda abre ~24/12/2026</span></td>
-          <td>08/01</td><td>3h</td>
-          <td><input class="money" id="in-trem2" data-id="trem2" data-tab="trens" data-mode="travelers" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></td>
+          <td><b>Datong → Pingyao</b><br><span class="fine">venda abre 24/12/2026</span></td>
+          <td>08/01</td><td>2h40</td>
+          <td class="num">¥ 139</td>
+          <td><input class="money" id="in-trem2" data-id="trem2" data-tab="trens" data-mode="travelers" value="121.17" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></td>
           <td class="num subtotal" id="sub-trem2">R$ 0,00</td>
-          <td class="num perperson" id="per-trem2">—</td>
         </tr><tr>
-          <td><b>Pingyao → Xi'an</b><br><span class="fine">venda abre ~26/12/2026</span></td>
-          <td>10/01</td><td>3h</td>
-          <td><input class="money" id="in-trem3" data-id="trem3" data-tab="trens" data-mode="travelers" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></td>
+          <td><b>Pingyao → Xi'an</b><br><span class="fine">venda abre 26/12/2026</span></td>
+          <td>10/01</td><td>2h50</td>
+          <td class="num">¥ 159</td>
+          <td><input class="money" id="in-trem3" data-id="trem3" data-tab="trens" data-mode="travelers" value="138.6" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></td>
           <td class="num subtotal" id="sub-trem3">R$ 0,00</td>
-          <td class="num perperson" id="per-trem3">—</td>
         </tr><tr>
-          <td><b>Xi'an → Chongqing</b><br><span class="fine">venda abre ~29/12/2026</span></td>
-          <td>13/01</td><td>5h</td>
-          <td><input class="money" id="in-trem4" data-id="trem4" data-tab="trens" data-mode="travelers" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></td>
+          <td><b>Xi'an → Chongqing</b><br><span class="fine">venda abre 29/12/2026</span><br><span class="fine">D mais barato e mais rápido que o G: R$ 90 a menos por pessoa</span></td>
+          <td>13/01</td><td>5h08</td>
+          <td class="num">¥ 384</td>
+          <td><input class="money" id="in-trem4" data-id="trem4" data-tab="trens" data-mode="travelers" value="334.73" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></td>
           <td class="num subtotal" id="sub-trem4">R$ 0,00</td>
-          <td class="num perperson" id="per-trem4">—</td>
         </tr><tr>
-          <td><b>Chongqing → bloco de natureza</b><br><span class="fine">venda abre ~01/01/2027</span></td>
-          <td>15/01</td><td>~3h (linha nova)</td>
-          <td><input class="money" id="in-trem5" data-id="trem5" data-tab="trens" data-mode="travelers" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></td>
+          <td><b>Chongqing → Zhangjiajie</b><br><span class="fine">venda abre 31/12/2026</span><br><span class="fine">linha aberta em 2025; o G mais barato custa ¥197</span></td>
+          <td>15/01</td><td>2h30</td>
+          <td class="num">¥ 267</td>
+          <td><input class="money" id="in-trem5" data-id="trem5" data-tab="trens" data-mode="travelers" value="232.74" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></td>
           <td class="num subtotal" id="sub-trem5">R$ 0,00</td>
-          <td class="num perperson" id="per-trem5">—</td>
         </tr><tr>
-          <td><b>Changsha → Xangai</b><br><span class="fine">venda abre ~05/01/2027</span></td>
-          <td>20/01</td><td>4h30</td>
-          <td><input class="money" id="in-trem6" data-id="trem6" data-tab="trens" data-mode="travelers" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></td>
+          <td><b>Zhangjiajie → Changsha</b><br><span class="fine">venda abre 03/01/2027</span><br><span class="fine">C até Changsha custa ¥144 e leva ~2h10</span></td>
+          <td>18/01</td><td>2h50</td>
+          <td class="num">¥ 170</td>
+          <td><input class="money" id="in-trem6" data-id="trem6" data-tab="trens" data-mode="travelers" value="148.19" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></td>
           <td class="num subtotal" id="sub-trem6">R$ 0,00</td>
-          <td class="num perperson" id="per-trem6">—</td>
         </tr><tr>
-          <td><b>Xangai → Hangzhou</b><br><span class="fine">venda abre ~08/01/2027</span></td>
-          <td>23/01</td><td>1h</td>
-          <td><input class="money" id="in-trem7" data-id="trem7" data-tab="trens" data-mode="travelers" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></td>
+          <td><b>Changsha → Xangai</b><br><span class="fine">venda abre 05/01/2027</span></td>
+          <td>20/01</td><td>4h30–5h</td>
+          <td class="num">¥ 570</td>
+          <td><input class="money" id="in-trem7" data-id="trem7" data-tab="trens" data-mode="travelers" value="496.87" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></td>
           <td class="num subtotal" id="sub-trem7">R$ 0,00</td>
-          <td class="num perperson" id="per-trem7">—</td>
         </tr><tr>
-          <td><b>Nanjing → Pequim</b><br><span class="fine">venda abre ~10/01/2027</span></td>
-          <td>25/01</td><td>3h30</td>
-          <td><input class="money" id="in-trem8" data-id="trem8" data-tab="trens" data-mode="travelers" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></td>
+          <td><b>Xangai → Hangzhou</b><br><span class="fine">venda abre 08/01/2027</span></td>
+          <td>23/01</td><td>45min–1h</td>
+          <td class="num">¥ 73</td>
+          <td><input class="money" id="in-trem8" data-id="trem8" data-tab="trens" data-mode="travelers" value="63.63" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></td>
           <td class="num subtotal" id="sub-trem8">R$ 0,00</td>
-          <td class="num perperson" id="per-trem8">—</td>
+        </tr><tr>
+          <td><b>Hangzhou → Nanjing</b><br><span class="fine">venda abre 09/01/2027</span></td>
+          <td>24/01</td><td>1h30</td>
+          <td class="num">¥ 141</td>
+          <td><input class="money" id="in-trem9" data-id="trem9" data-tab="trens" data-mode="travelers" value="122.91" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></td>
+          <td class="num subtotal" id="sub-trem9">R$ 0,00</td>
+        </tr><tr>
+          <td><b>Nanjing → Pequim</b><br><span class="fine">venda abre 10/01/2027</span><br><span class="fine">tarifa dinâmica: os trens mais rápidos chegam a ¥639</span></td>
+          <td>25/01</td><td>3h30–4h</td>
+          <td class="num">¥ 537</td>
+          <td><input class="money" id="in-trem10" data-id="trem10" data-tab="trens" data-mode="travelers" value="468.1" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></td>
+          <td class="num subtotal" id="sub-trem10">R$ 0,00</td>
         </tr></tbody>
   </table></div>
   <div class="totbar"><span class="lbl">Total trens</span><b id="tot-trens">R$ 0,00</b></div>
+  <div class="hint">Já preenchido: <b>¥ 2610</b> em segunda classe = <b>R$ 2.275,13</b> por pessoa, <b>R$ 9.100,52</b> para os quatro.
+  Câmbio de 27/11/2026 (1 ¥ = R$ 0,8717); tarifas conferidas no 12306/TravelChinaGuide na mesma data.
+  O valor final de janeiro pode variar com a <b>tarifa dinâmica</b> — some 10–15% para os trens de horário nobre.</div>
+  <div class="hint" style="background:#fdf6ec;border-left-color:#b5741f"><b>Se o bloco de natureza mudar</b>, estes são os trechos e preços das variantes B e C —
+  troque a linha correspondente na tabela acima por eles.</div>
+  <h3>B · Guilin</h3><div class="tw"><table><thead><tr><th>Trecho</th><th>Data</th><th>Duração</th><th class="num">2ª classe (¥)</th><th class="num">Por pessoa</th></tr></thead><tbody><tr><td><b>Chongqing → Changsha</b></td><td>15/01</td><td>5h</td><td class='num'>¥ 510</td><td class='num'>R$ 444,57</td></tr><tr><td><b>Changsha → Guilin</b></td><td>17/01</td><td>3h</td><td class='num'>¥ 200</td><td class='num'>R$ 174,34</td></tr><tr><td><b>Guilin → Xangai</b></td><td>20/01</td><td>7h30</td><td class='num'>¥ 774</td><td class='num'>R$ 674,70</td></tr></tbody></table></div><h3>C · Huangshan</h3><div class="tw"><table><thead><tr><th>Trecho</th><th>Data</th><th>Duração</th><th class="num">2ª classe (¥)</th><th class="num">Por pessoa</th></tr></thead><tbody><tr><td><b>Chongqing → Changsha</b></td><td>15/01</td><td>5h</td><td class='num'>¥ 510</td><td class='num'>R$ 444,57</td></tr><tr><td><b>Changsha → Xangai</b></td><td>17/01</td><td>5h</td><td class='num'>¥ 570</td><td class='num'>R$ 496,87</td></tr><tr><td><b>Hangzhou → Huangshan</b></td><td>23/01</td><td>1h30</td><td class='num'>¥ 120</td><td class='num'>R$ 104,60</td></tr><tr><td><b>Huangshan → Nanjing</b></td><td>24/01</td><td>2h</td><td class='num'>¥ 166</td><td class='num'>R$ 144,70</td></tr></tbody></table></div>
   <div class="hint">A venda abre cerca de <b>15 dias antes</b> de cada trecho. Em período de chunyun (a partir de ~20/01),
   comprar no primeiro dia — os trens esgotam.</div>
   <a class="btn" href="https://www.trip.com/trains/" target="_blank" rel="noopener">Trip.com · trens</a>

@@ -653,14 +653,38 @@ def b64(nome, largura=900, qualidade=70):
 
 
 TRENS = [
-    ("Pequim → Datong", "06/01", "1h45", "~21/12/2026"),
-    ("Datong → Pingyao", "08/01", "3h", "~24/12/2026"),
-    ("Pingyao → Xi'an", "10/01", "3h", "~26/12/2026"),
-    ("Xi'an → Chongqing", "13/01", "5h", "~29/12/2026"),
-    ("Chongqing → bloco de natureza", "15/01", "~3h (linha nova)", "~01/01/2027"),
-    ("Changsha → Xangai", "20/01", "4h30", "~05/01/2027"),
-    ("Xangai → Hangzhou", "23/01", "1h", "~08/01/2027"),
-    ("Nanjing → Pequim", "25/01", "3h30", "~10/01/2027"),
+    dict(trecho="Pequim → Datong", data="06/01", dur="1h50", yuan=170, venda="22/12/2026"),
+    dict(trecho="Datong → Pingyao", data="08/01", dur="2h40", yuan=139, venda="24/12/2026"),
+    dict(trecho="Pingyao → Xi'an", data="10/01", dur="2h50", yuan=159, venda="26/12/2026"),
+    dict(trecho="Xi'an → Chongqing", data="13/01", dur="5h08", yuan=384, venda="29/12/2026",
+         nota="D mais barato e mais rápido que o G: R$ 90 a menos por pessoa"),
+    dict(trecho="Chongqing → Zhangjiajie", data="15/01", dur="2h30", yuan=267, venda="31/12/2026",
+         nota="linha aberta em 2025; o G mais barato custa ¥197"),
+    dict(trecho="Zhangjiajie → Changsha", data="18/01", dur="2h50", yuan=170, venda="03/01/2027",
+         nota="C até Changsha custa ¥144 e leva ~2h10"),
+    dict(trecho="Changsha → Xangai", data="20/01", dur="4h30–5h", yuan=570, venda="05/01/2027"),
+    dict(trecho="Xangai → Hangzhou", data="23/01", dur="45min–1h", yuan=73, venda="08/01/2027"),
+    dict(trecho="Hangzhou → Nanjing", data="24/01", dur="1h30", yuan=141, venda="09/01/2027"),
+    dict(trecho="Nanjing → Pequim", data="25/01", dur="3h30–4h", yuan=537, venda="10/01/2027",
+         nota="tarifa dinâmica: os trens mais rápidos chegam a ¥639"),
+]
+
+# câmbio usado para converter as tarifas em yuan (open.er-api.com, 27/11/2026)
+CAMBIO_CNY = 0.8717
+
+# trechos que só existem nas variantes B (Guilin) e C (Huangshan) do bloco de natureza
+TREM_VARIANTES = [
+    ("B · Guilin", [
+        ("Chongqing → Changsha", "15/01", "5h", 510),
+        ("Changsha → Guilin", "17/01", "3h", 200),
+        ("Guilin → Xangai", "20/01", "7h30", 774),
+    ]),
+    ("C · Huangshan", [
+        ("Chongqing → Changsha", "15/01", "5h", 510),
+        ("Changsha → Xangai", "17/01", "5h", 570),
+        ("Hangzhou → Huangshan", "23/01", "1h30", 120),
+        ("Huangshan → Nanjing", "24/01", "2h", 166),
+    ]),
 ]
 
 CSS = """
@@ -730,6 +754,8 @@ figcaption{font-size:11.5px;color:var(--muted);margin-top:6px}
 /* ---------- tabelas ---------- */
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin:12px 0;background:var(--surface)}
 .tw table{min-width:620px}
+.tw.trens table{min-width:820px}
+.tw.trens td:first-child b{white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 th{background:#f8f9fb;text-align:left;padding:10px 12px;font-size:11.5px;letter-spacing:.04em;
   text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--line)}
@@ -934,15 +960,33 @@ def main():
 
     # ---------- trens com valores
     linhas_trem = []
-    for i, (trecho, data, dur, venda) in enumerate(TRENS, start=1):
+    for i, t in enumerate(TRENS, start=1):
         rid = f"trem{i}"
+        rs = round(t["yuan"] * CAMBIO_CNY, 2)
+        nota = f'<br><span class="fine">{t["nota"]}</span>' if t.get("nota") else ""
         linhas_trem.append(f"""<tr>
-          <td><b>{trecho}</b><br><span class="fine">venda abre {venda}</span></td>
-          <td>{data}</td><td>{dur}</td>
-          <td>{money_input(rid, 'trens', 'travelers')}</td>
+          <td><b>{t['trecho']}</b><br><span class="fine">venda abre {t['venda']}</span>{nota}</td>
+          <td>{t['data']}</td><td>{t['dur']}</td>
+          <td class="num">¥ {t['yuan']}</td>
+          <td>{money_input(rid, 'trens', 'travelers', value=rs)}</td>
           <td class="num subtotal" id="sub-{rid}">R$ 0,00</td>
-          <td class="num perperson" id="per-{rid}">—</td>
         </tr>""")
+
+    soma_yuan = sum(t["yuan"] for t in TRENS)
+    soma_brl = round(sum(round(t["yuan"] * CAMBIO_CNY, 2) for t in TRENS), 2)
+
+    def brl(v):
+        return f"{v:,.2f}".replace(",", "§").replace(".", ",").replace("§", ".")
+
+    blocos_var = []
+    for nome, legs in TREM_VARIANTES:
+        linhas = "".join(
+            f"<tr><td><b>{tr}</b></td><td>{d}</td><td>{du}</td><td class='num'>¥ {y}</td>"
+            f"<td class='num'>R$ {brl(y * CAMBIO_CNY)}</td></tr>"
+            for tr, d, du, y in legs)
+        blocos_var.append(f"<h3>{nome}</h3><div class=\"tw\"><table>"
+                          f"<thead><tr><th>Trecho</th><th>Data</th><th>Duração</th><th class=\"num\">2ª classe (¥)</th>"
+                          f"<th class=\"num\">Por pessoa</th></tr></thead><tbody>{linhas}</tbody></table></div>")
 
     pontos_json = json.dumps([{k: c[k] for k in ("id", "nome", "lat", "lon", "noites", "datas", "emoji")}
                               for c in CIDADES], ensure_ascii=False)
@@ -1216,12 +1260,18 @@ def main():
 </section>
 
 <section role="tabpanel" id="tab-trens">
-  <h2>Trens internos<span class="sub">Todos os trechos são de trem-bala. Comprar no Trip.com (aceita cartão internacional) ou no 12306.</span></h2>
-  <div class="tw"><table>
-    <thead><tr><th>Trecho</th><th>Data</th><th>Duração</th><th>Por pessoa</th><th class="num">Subtotal (4)</th><th class="num">Por pessoa</th></tr></thead>
+  <h2>Trens internos<span class="sub">Dez trechos na variante A (Zhangjiajie), todos de trem-bala. Tarifas de segunda classe; comprar no Trip.com (aceita cartão internacional) ou no 12306.</span></h2>
+  <div class="tw trens"><table>
+    <thead><tr><th>Trecho</th><th>Data</th><th>Duração</th><th class="num">2ª classe (¥)</th><th>Por pessoa (R$)</th><th class="num">Subtotal (4)</th></tr></thead>
     <tbody>{"".join(linhas_trem)}</tbody>
   </table></div>
   <div class="totbar"><span class="lbl">Total trens</span><b id="tot-trens">R$ 0,00</b></div>
+  <div class="hint">Já preenchido: <b>¥ {soma_yuan}</b> em segunda classe = <b>R$ {brl(soma_brl)}</b> por pessoa, <b>R$ {brl(soma_brl * 4)}</b> para os quatro.
+  Câmbio de 27/11/2026 (1 ¥ = R$ {str(CAMBIO_CNY).replace('.', ',')}); tarifas conferidas no 12306/TravelChinaGuide na mesma data.
+  O valor final de janeiro pode variar com a <b>tarifa dinâmica</b> — some 10–15% para os trens de horário nobre.</div>
+  <div class="hint" style="background:#fdf6ec;border-left-color:#b5741f"><b>Se o bloco de natureza mudar</b>, estes são os trechos e preços das variantes B e C —
+  troque a linha correspondente na tabela acima por eles.</div>
+  {"" .join(blocos_var)}
   <div class="hint">A venda abre cerca de <b>15 dias antes</b> de cada trecho. Em período de chunyun (a partir de ~20/01),
   comprar no primeiro dia — os trens esgotam.</div>
   <a class="btn" href="https://www.trip.com/trains/" target="_blank" rel="noopener">Trip.com · trens</a>
