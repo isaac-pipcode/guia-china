@@ -1272,7 +1272,7 @@ def main():
   <div class="hint" style="background:#fdf6ec;border-left-color:#b5741f"><b>Se o bloco de natureza mudar</b>, estes são os trechos e preços das variantes B e C —
   troque a linha correspondente na tabela acima por eles.</div>
   {"" .join(blocos_var)}
-  <div class="hint">A venda abre cerca de <b>15 dias antes</b> de cada trecho. Em período de chunyun (a partir de ~20/01),
+  <div class="hint">A venda abre cerca de <b>15 dias antes</b> de cada trecho. Em período de chunyun (22/01 a 02/03/2027),
   comprar no primeiro dia — os trens esgotam.</div>
   <a class="btn" href="https://www.trip.com/trains/" target="_blank" rel="noopener">Trip.com · trens</a>
   <a class="btn ghost" href="https://www.12306.cn" target="_blank" rel="noopener">12306 (oficial)</a>
