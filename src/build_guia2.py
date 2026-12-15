@@ -1288,12 +1288,12 @@ def main():
       <tr><td><b>Hotel</b></td><td>Happy Dragon Alley Hotel Beijing Tian An Men Forbidden City<br>
         <span class="fine">No. 78 Dongsi Jiutiao, Dongcheng, Beijing 100007 · +86 156 5288 9831 · Wi-Fi grátis, sem estacionamento</span></td></tr>
       <tr><td><b>Reserva</b></td><td>Confirmação <b>6094.687.615</b> · PIN 6666 · em nome de Isaac Pipano, 4 hóspedes</td></tr>
-      <tr><td><b>Datas</b></td><td><b>30/12/2026 → 06/01/2027</b> · 6 noites<br>
+      <tr><td><b>Datas</b></td><td><b>30/12/2026 → 06/01/2027</b> · 7 noites<br>
         <span class="fine">Check-in 14:00–23:30 · check-out até 12:00 — o CA898 chega às 18:45 do dia 30</span></td></tr>
       <tr><td><b>Quartos</b></td><td>2 × Superior Twin (2 camas de solteiro), 2 hóspedes cada<br>
         <span class="fine">Pedido especial registrado: um dos quartos com cama de casal — <b>não confirmado</b> pela propriedade.
         A tarifa vem marcada como “Café Gratuito”: confirmar com o hotel se isso é café da manhã ou só café/chá.</span></td></tr>
-      <tr><td><b>Preço</b></td><td><b>R$ 5.852,72</b> (CNY 6.796,68) · R$ 487,73 por quarto/noite · R$ 1.463,18 por pessoa</td></tr>
+      <tr><td><b>Preço</b></td><td><b>R$ 5.852,72</b> (CNY 6.796,68) · R$ 418,05 por quarto/noite · R$ 1.463,18 por pessoa</td></tr>
       <tr><td><b>Cancelamento</b></td><td>Não reembolsável: cancelar, alterar ou não comparecer custa <b>100% da reserva</b></td></tr>
       <tr><td><b>Pendência</b></td><td>O hotel pede pré-pagamento por transferência bancária e entra em contato por e-mail após a reserva — confirmar que o remetente é a propriedade antes de transferir.</td></tr>
     </tbody>
@@ -1303,12 +1303,12 @@ def main():
 
   <h3>Valores por cidade</h3>
   <p class="fine">Preencha a diária por quarto. O cálculo usa as noites de cada cidade e 2 quartos — o rateio é dividido pelo número de viajantes definido na aba Passagens aéreas.
-  Pequim já vem com a diária da reserva fechada: R$ 487,73 × 6 noites × 2 quartos = <b>R$ 5.852,76</b> (a reserva custou R$ 5.852,72). O “6 + 1” é a última noite em Pequim
+  Pequim já vem com a diária da reserva fechada: R$ 418,05 × 7 noites × 2 quartos = <b>R$ 5.852,70</b> (a reserva custou R$ 5.852,72). O “7 + 1” é a última noite em Pequim
   (25 → 26/01, antes do voo das 02:45), que ainda não está reservada e por isso não entra na conta.</p>
   <div class="tw"><table>
     <thead><tr><th>Cidade</th><th>Noites</th><th>Diária / quarto</th><th class="num">Subtotal</th><th class="num">Por pessoa</th></tr></thead>
     <tbody>
-      {"".join(f'<tr><td><b>{c["emoji"]} {c["nome"]}</b></td><td>{("6 + 1" if c["id"] == "pequim" else c["noites"])}</td><td>{money_input("hot-" + c["id"], "hoteis", "nights", 6 if c["id"] == "pequim" else c["noites"], 2, value=487.73 if c["id"] == "pequim" else None)}</td><td class="num subtotal" id="sub-hot-{c["id"]}">R$ 0,00</td><td class="num perperson" id="per-hot-{c["id"]}">R$ 0,00 /pessoa</td></tr>' for c in CIDADES)}
+      {"".join(f'<tr><td><b>{c["emoji"]} {c["nome"]}</b></td><td>{("7 + 1" if c["id"] == "pequim" else c["noites"])}</td><td>{money_input("hot-" + c["id"], "hoteis", "nights", 7 if c["id"] == "pequim" else c["noites"], 2, value=418.05 if c["id"] == "pequim" else None)}</td><td class="num subtotal" id="sub-hot-{c["id"]}">R$ 0,00</td><td class="num perperson" id="per-hot-{c["id"]}">R$ 0,00 /pessoa</td></tr>' for c in CIDADES)}
     </tbody>
   </table></div>
   <div class="totbar"><span class="lbl">Total hospedagem</span><b id="tot-hoteis">R$ 0,00</b></div>
