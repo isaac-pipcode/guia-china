@@ -381,24 +381,15 @@ EXTRA_JS = """
 /* ---------- calendário ---------- */
 (function(){
   const CID = {
-    pequim:['Pequim','PEQ','#12263a'], datong:['Datong','DAT','#4b5d6e'], pingyao:['Pingyao','PIN','#b3402a'],
-    xian:["Xi'an",'XIA','#b5741f'], chongqing:['Chongqing','CQ','#0f766e'], changsha:['Changsha','CS','#c2410c'],
-    zhangjiajie:['Zhangjiajie','ZJJ','#2f6b4f'], guilin:['Guilin','GUI','#1f6f8b'], xangai:['Xangai','XAN','#3730a3'],
-    hangzhou:['Hangzhou','HZH','#15803d'], huangshan:['Huangshan','HS','#7a4b2a'], nanjing:['Nanjing','NJ','#6b21a8']
+    pequim:['Pequim','PEQ','#12263a'], datong:['Datong','DAT','#4b5d6e'], xian:["Xi'an",'XIA','#b5741f'],
+    chongqing:['Chongqing','CQ','#0f766e'], fengjie:['Fengjie','FEN','#0e7490'],
+    zhangjiajie:['Zhangjiajie','ZJJ','#2f6b4f'], chengkan:['Chengkan','CHK','#a16207'],
+    xangai:['Xangai','XAN','#3730a3']
   };
   const CEN = {
-    A:[[ '2026-12-30','2027-01-06','pequim'],['2027-01-06','2027-01-08','datong'],['2027-01-08','2027-01-10','pingyao'],
-       ['2027-01-10','2027-01-13','xian'],['2027-01-13','2027-01-15','chongqing'],['2027-01-15','2027-01-18','zhangjiajie'],
-       ['2027-01-18','2027-01-20','changsha'],['2027-01-20','2027-01-23','xangai'],['2027-01-23','2027-01-24','hangzhou'],
-       ['2027-01-24','2027-01-25','nanjing'],['2027-01-25','2027-01-26','pequim']],
-    B:[[ '2026-12-30','2027-01-06','pequim'],['2027-01-06','2027-01-08','datong'],['2027-01-08','2027-01-10','pingyao'],
-       ['2027-01-10','2027-01-13','xian'],['2027-01-13','2027-01-15','chongqing'],['2027-01-15','2027-01-17','changsha'],
-       ['2027-01-17','2027-01-20','guilin'],['2027-01-20','2027-01-23','xangai'],['2027-01-23','2027-01-24','hangzhou'],
-       ['2027-01-24','2027-01-25','nanjing'],['2027-01-25','2027-01-26','pequim']],
-    C:[[ '2026-12-30','2027-01-06','pequim'],['2027-01-06','2027-01-08','datong'],['2027-01-08','2027-01-10','pingyao'],
-       ['2027-01-10','2027-01-13','xian'],['2027-01-13','2027-01-15','chongqing'],['2027-01-15','2027-01-17','changsha'],
-       ['2027-01-17','2027-01-22','xangai'],['2027-01-22','2027-01-23','hangzhou'],['2027-01-23','2027-01-24','huangshan'],
-       ['2027-01-24','2027-01-25','nanjing'],['2027-01-25','2027-01-26','pequim']]
+    A:[[ '2026-12-30','2027-01-06','pequim'],['2027-01-06','2027-01-08','datong'],['2027-01-08','2027-01-11','xian'],
+       ['2027-01-11','2027-01-14','chongqing'],['2027-01-14','2027-01-15','fengjie'],['2027-01-15','2027-01-18','zhangjiajie'],
+       ['2027-01-18','2027-01-20','chengkan'],['2027-01-20','2027-01-25','xangai'],['2027-01-25','2027-01-26','pequim']]
   };
   const MESES = [[2026,11,'Dezembro 2026'],[2027,0,'Janeiro 2027']];
   const WD = ['D','S','T','Q','Q','S','S'];
@@ -444,21 +435,9 @@ EXTRA_JS = """
     if (leg) leg.innerHTML = Array.from(usadas.entries())
       .map(([cid, [nome, sigla, cor]]) => '<span><i style="background:' + cor + '"></i>' + nome + '</span>').join('');
   }
-  const ORDEM = ['pequim','datong','pingyao','xian','chongqing','zhangjiajie','guilin','changsha','xangai','hangzhou','huangshan','nanjing','pequim'];
-  function indiceCidade(cid){
-    // mapeia id da cidade para o índice do cartão (0..4 comuns, 100+ variantes, 200+ finais)
-    const comuns = ['pequim','datong','pingyao','xian','chongqing'];
-    if (comuns.indexOf(cid) >= 0) return comuns.indexOf(cid);
-    const varA = {zhangjiajie:100}, varB = {guilin:101}, varC = {huangshan:102};
-    if (cid === 'zhangjiajie') return 100;
-    if (cid === 'guilin') return 101;
-    if (cid === 'huangshan') return 102;
-    if (cid === 'changsha') return 200;
-    if (cid === 'xangai') return 201;
-    if (cid === 'hangzhou') return 202;
-    if (cid === 'nanjing') return 203;
-    return 0;
-  }
+  const ORDEM = ['pequim','datong','xian','chongqing','fengjie','zhangjiajie','chengkan','xangai','pequim'];
+  const INDICE = {pequim:0,datong:1,xian:2,chongqing:3,fengjie:4,zhangjiajie:5,chengkan:6,xangai:7};
+  function indiceCidade(cid){ return INDICE[cid] === undefined ? 8 : INDICE[cid]; }
   document.querySelectorAll('[data-scen]').forEach(b => b.addEventListener('click', ev => {
     ev.preventDefault();
     document.querySelectorAll('[data-scen]').forEach(x => x.classList.remove('on'));
@@ -593,7 +572,7 @@ MALA = {
     ("Dia a dia", [("Saco de lavanderia",1),("Sabão de barra para lavar à mão",1),
                    ("Garrafa térmica pequena",1),("Máscara PFF2 (poluição em janeiro)",1)]),
     ("Comprar na China", [("Segunda pele Heattech (Uniqlo)",1),("Pluma / parka",1),
-                          ("Luvas, gorro e cachecol",1),("Crampon, se forem de Huangshan",1)]),
+                          ("Luvas, gorro e cachecol",1),("Crampon, se subirem ao Huangshan",1)]),
   ],
 }
 
@@ -637,7 +616,7 @@ COMPRAS = [
      "Você escolhe a espessura vendo",
      [("Taobao", "https://www.taobao.com/"), ("Uniqlo China", "https://www.uniqlo.cn/")]),
     ("Crampon (microspike)", "China · ¥30–50",
-     "Só se Huangshan entrar no roteiro",
+     "Só se subirem ao Huangshan",
      [("Taobao", "https://www.taobao.com/")]),
     ("Meias de lã", "Brasil · Decathlon",
      "As chinesas são finas demais",
@@ -654,38 +633,26 @@ def b64(nome, largura=900, qualidade=70):
 
 TRENS = [
     dict(trecho="Pequim → Datong", data="06/01", dur="1h50", yuan=170, venda="22/12/2026"),
-    dict(trecho="Datong → Pingyao", data="08/01", dur="2h40", yuan=139, venda="24/12/2026"),
-    dict(trecho="Pingyao → Xi'an", data="10/01", dur="2h50", yuan=159, venda="26/12/2026"),
-    dict(trecho="Xi'an → Chongqing", data="13/01", dur="5h08", yuan=384, venda="29/12/2026",
+    dict(trecho="Datong → Xi'an", data="08/01", dur="4h49", yuan=312.5, venda="24/12/2026",
+         nota="direto, sem parar em Pingyao"),
+    dict(trecho="Xi'an → Chongqing", data="11/01", dur="5h08", yuan=384, venda="27/12/2026",
          nota="D mais barato e mais rápido que o G: R$ 90 a menos por pessoa"),
-    dict(trecho="Chongqing → Zhangjiajie", data="15/01", dur="2h30", yuan=267, venda="31/12/2026",
-         nota="linha aberta em 2025; o G mais barato custa ¥197"),
-    dict(trecho="Zhangjiajie → Changsha", data="18/01", dur="2h50", yuan=170, venda="03/01/2027",
-         nota="C até Changsha custa ¥144 e leva ~2h10"),
-    dict(trecho="Changsha → Xangai", data="20/01", dur="4h30–5h", yuan=570, venda="05/01/2027"),
-    dict(trecho="Xangai → Hangzhou", data="23/01", dur="45min–1h", yuan=73, venda="08/01/2027"),
-    dict(trecho="Hangzhou → Nanjing", data="24/01", dur="1h30", yuan=141, venda="09/01/2027"),
-    dict(trecho="Nanjing → Pequim", data="25/01", dur="3h30–4h", yuan=537, venda="10/01/2027",
-         nota="tarifa dinâmica: os trens mais rápidos chegam a ¥639"),
+    dict(trecho="Chongqing → Fengjie", data="14/01", dur="1h45", yuan=168, venda="30/12/2026"),
+    dict(trecho="Fengjie → Zhangjiajie", data="15/01", dur="6h12", yuan=421, venda="31/12/2026",
+         nota="G2431, 09:10 → 15:22 · único direto do dia"),
+    dict(trecho="Zhangjiajie → Chengkan", data="18/01", dur="~7h + carro", yuan=710, venda="03/01/2027",
+         nota="dois trens: Changsha Sul (¥319) e Huangshan Norte (¥390,5), depois 40 min de carro"),
+    dict(trecho="Chengkan → Xangai", data="20/01", dur="2h40 + carro", yuan=253, venda="05/01/2027",
+         nota="Huangshan Norte → Shanghai Hongqiao"),
+    dict(trecho="Xangai → Pequim", data="25/01", dur="4h38", yuan=795, venda="10/01/2027",
+         nota="tarifa dinâmica: trens mais lentos saem por ¥662"),
 ]
 
 # câmbio usado para converter as tarifas em yuan (open.er-api.com, 27/11/2026)
 CAMBIO_CNY = 0.8717
 
-# trechos que só existem nas variantes B (Guilin) e C (Huangshan) do bloco de natureza
-TREM_VARIANTES = [
-    ("B · Guilin", [
-        ("Chongqing → Changsha", "15/01", "5h", 510),
-        ("Changsha → Guilin", "17/01", "3h", 200),
-        ("Guilin → Xangai", "20/01", "7h30", 774),
-    ]),
-    ("C · Huangshan", [
-        ("Chongqing → Changsha", "15/01", "5h", 510),
-        ("Changsha → Xangai", "17/01", "5h", 570),
-        ("Hangzhou → Huangshan", "23/01", "1h30", 120),
-        ("Huangshan → Nanjing", "24/01", "2h", 166),
-    ]),
-]
+# sem variantes: o roteiro está fechado
+TREM_VARIANTES = []
 
 CSS = """
 :root{
@@ -1018,9 +985,7 @@ def main():
 """
 
     blocos_dia = "".join(bloco_dia(b, i) for i, b in enumerate(DIA))
-    blocos_dia += '  <h2 class="sep">O bloco de natureza<span class="sub">Escolha uma das três: a rotina de cada uma, dia a dia.</span></h2>\n'
-    blocos_dia += "".join(bloco_dia(b, 100 + i) for i, b in enumerate(DIA_VARIANTES))
-    blocos_dia += '  <h2 class="sep">O fim da viagem<span class="sub">Do delta do Yangtzé de volta a Pequim, para o voo das 02:45.</span></h2>\n'
+    blocos_dia += '  <h2 class="sep">O fim da viagem<span class="sub">De Xangai de volta a Pequim, para o voo das 02:45.</span></h2>\n'
     blocos_dia += "".join(bloco_dia(b, 200 + i) for i, b in enumerate(DIA_FINAL))
 
     # ---------- tradutor ----------
@@ -1045,7 +1010,7 @@ def main():
              data="lido e resumido por nós",
              url="https://maironpelomundo.com/china/",
              insights=[
-                 "<b>O trajeto dele é quase o nosso</b>: Pequim → Pingyao → Xi'an → Chengdu → Guilin/Yangshuo, com posts detalhados de cada cidade. Serve como leitura de aprofundamento para as paradas que coincidem.",
+                 "<b>O trajeto dele coincide em parte</b>: Pequim, Xi'an e Chengdu, com posts detalhados de cada cidade. Serve como leitura de aprofundamento para as paradas que coincidem.",
                  "<b>Trens:</b> a China tem mais de <b>40 mil km</b> de malha de alta velocidade. A letra indica a categoria — <b>G é a mais rápida (350 km/h)</b>, D fica em 250 km/h. Sempre que houver escolha, pegar G.",
                  "<b>Assentos são estreitos:</b> a segunda classe é 3+2 pensando no biotipo asiático. Ele recomenda considerar a <b>primeira classe (2+2)</b> quando a diferença de preço é pequena — na China ela não custa o que custa em avião.",
                  "<b>Preço fixo, sem flutuação:</b> não existe tarifa promocional como em avião. O risco é esgotar e sobrar só primeira classe. A venda abre <b>14 dias antes</b> (nosso guia trabalha com ~15).",
@@ -1201,7 +1166,7 @@ def main():
 <div class="wrap">
 
 <section role="tabpanel" id="tab-roteiro" class="on">
-  <h2>O trajeto<span class="sub">Clique em uma cidade no mapa ou abra a sanfona. As linhas pontilhadas são as três variantes de natureza.</span></h2>
+  <h2>O trajeto<span class="sub">Clique em uma cidade no mapa ou abra a sanfona: oito bases, 26 noites.</span></h2>
   <div id="map"></div>
   <p class="fine" style="margin-top:10px">Mapa: OpenStreetMap (precisa de internet). Sem conexão, use o esquema abaixo.</p>
 
@@ -1213,8 +1178,8 @@ def main():
   <div class="grid" style="margin-top:16px">
     <div class="card"><b>✅ Passagens</b><span>Air China 5HAJHF · ida 29/12 · volta 27/01 02:45</span></div>
     <div class="card"><b>✅ Visto</b><span>Isento · 30/12 a 27/01 (28 dias)</span></div>
-    <div class="card"><b>🟡 Roteiro</b><span>Três variantes em aberto: 🌄 🛶 ⛰️</span></div>
-    <div class="card"><b>⬜ Trens e hotéis</b><span>Valores e reservas em aberto</span></div>
+    <div class="card"><b>✅ Roteiro</b><span>Fechado: 26 noites, 8 bases (29/12 → 27/01)</span></div>
+    <div class="card"><b>🟡 Hotéis</b><span>Pequim reservado; Datong em aberto, Xi'an e o resto sem reserva</span></div>
   </div>
 
   <h2>Cidades, uma por uma<span class="sub">Atrações, hospedagem, valor com rateio e programação sugerida.</span></h2>
@@ -1260,7 +1225,7 @@ def main():
 </section>
 
 <section role="tabpanel" id="tab-trens">
-  <h2>Trens internos<span class="sub">Dez trechos na variante A (Zhangjiajie), todos de trem-bala. Tarifas de segunda classe; comprar no Trip.com (aceita cartão internacional) ou no 12306.</span></h2>
+  <h2>Trens internos<span class="sub">Oito trechos, todos de trem-bala. Tarifas de segunda classe; comprar no Trip.com (aceita cartão internacional) ou no 12306.</span></h2>
   <div class="tw trens"><table>
     <thead><tr><th>Trecho</th><th>Data</th><th>Duração</th><th class="num">2ª classe (¥)</th><th>Por pessoa (R$)</th><th class="num">Subtotal (4)</th></tr></thead>
     <tbody>{"".join(linhas_trem)}</tbody>
@@ -1269,8 +1234,6 @@ def main():
   <div class="hint">Já preenchido: <b>¥ {soma_yuan}</b> em segunda classe = <b>R$ {brl(soma_brl)}</b> por pessoa, <b>R$ {brl(soma_brl * 4)}</b> para os quatro.
   Câmbio de 27/11/2026 (1 ¥ = R$ {str(CAMBIO_CNY).replace('.', ',')}); tarifas conferidas no 12306/TravelChinaGuide na mesma data.
   O valor final de janeiro pode variar com a <b>tarifa dinâmica</b> — some 10–15% para os trens de horário nobre.</div>
-  <div class="hint" style="background:#fdf6ec;border-left-color:#b5741f"><b>Se o bloco de natureza mudar</b>, estes são os trechos e preços das variantes B e C —
-  troque a linha correspondente na tabela acima por eles.</div>
   {"" .join(blocos_var)}
   <div class="hint">A venda abre cerca de <b>15 dias antes</b> de cada trecho. Em período de chunyun (22/01 a 02/03/2027),
   comprar no primeiro dia — os trens esgotam.</div>
@@ -1293,7 +1256,7 @@ def main():
       <tr><td><b>Quartos</b></td><td>2 × Superior Twin (2 camas de solteiro), 2 hóspedes cada<br>
         <span class="fine">Pedido especial registrado: um dos quartos com cama de casal — <b>não confirmado</b> pela propriedade.
         A tarifa vem marcada como “Café Gratuito”: confirmar com o hotel se isso é café da manhã ou só café/chá.</span></td></tr>
-      <tr><td><b>Preço</b></td><td><b>R$ 5.852,72</b> (CNY 6.796,68) · R$ 418,05 por quarto/noite · R$ 1.463,18 por pessoa</td></tr>
+      <tr><td><b>Preço</b></td><td><b>R$ 5.852,72</b> (CNY 6.796,68) · R$ 487,73 por quarto/noite · R$ 1.463,18 por pessoa</td></tr>
       <tr><td><b>Cancelamento</b></td><td>Não reembolsável: cancelar, alterar ou não comparecer custa <b>100% da reserva</b></td></tr>
       <tr><td><b>Pendência</b></td><td>O hotel pede pré-pagamento por transferência bancária e entra em contato por e-mail após a reserva — confirmar que o remetente é a propriedade antes de transferir.</td></tr>
     </tbody>
@@ -1303,12 +1266,12 @@ def main():
 
   <h3>Valores por cidade</h3>
   <p class="fine">Preencha a diária por quarto. O cálculo usa as noites de cada cidade e 2 quartos — o rateio é dividido pelo número de viajantes definido na aba Passagens aéreas.
-  Pequim já vem com a diária da reserva fechada: R$ 418,05 × 7 noites × 2 quartos = <b>R$ 5.852,70</b> (a reserva custou R$ 5.852,72). O “7 + 1” é a última noite em Pequim
+  Pequim já vem com a diária da reserva fechada: R$ 487,73 × 6 noites × 2 quartos = <b>R$ 5.852,76</b> (a reserva custou R$ 5.852,72). O “6 + 1” é a última noite em Pequim
   (25 → 26/01, antes do voo das 02:45), que ainda não está reservada e por isso não entra na conta.</p>
   <div class="tw"><table>
     <thead><tr><th>Cidade</th><th>Noites</th><th>Diária / quarto</th><th class="num">Subtotal</th><th class="num">Por pessoa</th></tr></thead>
     <tbody>
-      {"".join(f'<tr><td><b>{c["emoji"]} {c["nome"]}</b></td><td>{("7 + 1" if c["id"] == "pequim" else c["noites"])}</td><td>{money_input("hot-" + c["id"], "hoteis", "nights", 7 if c["id"] == "pequim" else c["noites"], 2, value=418.05 if c["id"] == "pequim" else None)}</td><td class="num subtotal" id="sub-hot-{c["id"]}">R$ 0,00</td><td class="num perperson" id="per-hot-{c["id"]}">R$ 0,00 /pessoa</td></tr>' for c in CIDADES)}
+      {"".join(f'<tr><td><b>{c["emoji"]} {c["nome"]}</b></td><td>{("6 + 1" if c["id"] == "pequim" else c["noites"])}</td><td>{money_input("hot-" + c["id"], "hoteis", "nights", 6 if c["id"] == "pequim" else c["noites"], 2, value=487.73 if c["id"] == "pequim" else None)}</td><td class="num subtotal" id="sub-hot-{c["id"]}">R$ 0,00</td><td class="num perperson" id="per-hot-{c["id"]}">R$ 0,00 /pessoa</td></tr>' for c in CIDADES)}
     </tbody>
   </table></div>
   <div class="totbar"><span class="lbl">Total hospedagem</span><b id="tot-hoteis">R$ 0,00</b></div>
@@ -1345,9 +1308,12 @@ def main():
   <ul class="tight">
     <li><b>25/12/2026</b> — Cidade Proibida (visita 02/01), janela de 7 dias, com passaporte</li>
     <li><b>29/12/2026</b> — Museu Nacional (visita 05/01)</li>
-    <li><b>~21/12/2026</b> — trem Pequim → Datong (06/01)</li>
-    <li><b>~01/01/2027</b> — trem do bloco de natureza</li>
-    <li><b>~10/01/2027</b> — trem Nanjing → Pequim (25/01)</li>
+    <li><b>22/12/2026</b> — trem Pequim → Datong (06/01)</li>
+    <li><b>24/12/2026</b> — trem Datong → Xi'an (08/01)</li>
+    <li><b>30/12/2026</b> — trem Chongqing → Fengjie (14/01)</li>
+    <li><b>31/12/2026</b> — G2431 Fengjie → Zhangjiajie (15/01), único do dia</li>
+    <li><b>03/01/2027</b> — trem Zhangjiajie → Chengkan (18/01)</li>
+    <li><b>10/01/2027</b> — trem Xangai → Pequim (25/01)</li>
   </ul>
   <a class="btn" href="https://intl.dpm.org.cn" target="_blank" rel="noopener">Cidade Proibida</a>
   <a class="btn ghost" href="http://en.chnmuseum.cn" target="_blank" rel="noopener">Museu Nacional</a>
@@ -1426,13 +1392,8 @@ def main():
 
 <section role="tabpanel" id="tab-roteiro-dia">
   <h2>Roteiro dia a dia<span class="sub">O plano hora a hora, com espaço deliberado para se perder. Cada linha tem uma tarde ou noite sem atração marcada.</span></h2>
-  <p class="look">Este é o roteiro completo do circuito atual — 27 noites, entrada e saída por Pequim. Se o grupo decidir cortar cidades, os blocos de <b>Changsha</b>, <b>Hangzhou</b> e <b>Nanjing</b> são os primeiros candidatos, e a aba mostra exatamente o que se perde em cada um.</p>
-  <div class="calfull"><h3>Calendário<span class="sub">Escolha a variante: os dias mudam de cor conforme a cidade onde vocês dormem.</span></h3>
-    <div class="scen">
-      <a href="#" class="chipf on" data-scen="A">A · Zhangjiajie</a>
-      <a href="#" class="chipf" data-scen="B">B · Guilin</a>
-      <a href="#" class="chipf" data-scen="C">C · Huangshan</a>
-    </div>
+  <p class="look">Roteiro fechado em 26 noites, entrada e saída por Pequim: Pequim, Datong, Xi'an, Chongqing, Fengjie, Zhangjiajie, Chengkan e Xangai — com a última noite em Pequim antes do voo das 02:45.</p>
+  <div class="calfull"><h3>Calendário<span class="sub">Os dias mudam de cor conforme a cidade onde vocês dormem.</span></h3>
     <div id="cal"></div>
     <div id="calleg" class="leg"></div>
   </div>
@@ -1443,7 +1404,7 @@ def main():
 
 <section role="tabpanel" id="tab-mala">
   <h2>Mala<span class="sub">Duas listas e uma comum. Marque o que já separou — fica salvo neste aparelho.</span></h2>
-  <p class="look">A premissa é o contraste: <b>−13 °C em Datong</b> e <b>+14 °C em Guilin</b>, com hotéis aquecidos a 20–24 °C.
+  <p class="look">A premissa é o contraste: <b>−13 °C em Datong</b> e <b>+12 °C em Chongqing</b>, com hotéis aquecidos a 20–24 °C.
   Isso pede <b>camadas que se removem</b>, não uma peça grossa só. E como a volta permite <b>uma única peça de bagagem</b>,
   a regra é 3 conjuntos de segunda pele e lavanderia de hotel.</p>
 
@@ -1483,7 +1444,7 @@ def main():
     </tbody>
   </table></div>
 
-  <h2>O sistema de camadas<span class="sub">Quatro camadas, que se combinam conforme a cidade — de +14 °C em Guilin a −13 °C em Datong.</span></h2>
+  <h2>O sistema de camadas<span class="sub">Quatro camadas, que se combinam conforme a cidade — de +12 °C em Chongqing a −13 °C em Datong.</span></h2>
   <div class="tw"><table>
     <thead><tr><th>#</th><th>Camada</th><th>Função</th><th>Como escolher</th></tr></thead>
     <tbody>
@@ -1498,8 +1459,8 @@ def main():
           <td>Capuz ajustável, punho elástico, zíper duplo. Comprida até a coxa</td></tr>
     </tbody>
   </table></div>
-  <p class="fine"><b>Combinações por cidade:</b> Guilin +14 °C → camada 1 + 2 · Xangai e Chongqing → 1 + 2 (3 só à noite) ·
-  Pequim, Xi'an, Pingyao → 1 + 2 + 3 · Datong e cume de Huangshan → 1 + 2 + 3 + 4, tudo junto.</p>
+  <p class="fine"><b>Combinações por cidade:</b> Chongqing e Zhangjiajie (+12 °C) → camada 1 + 2 · Xangai e Chengkan → 1 + 2 (3 à noite) ·
+  Pequim, Xi'an e Fengjie → 1 + 2 + 3 · Datong (−13 °C) → 1 + 2 + 3 + 4, tudo junto.</p>
 
   <div class="hint" style="background:#f4f7fa;border-left-color:#1f6f8b"><b>Fleece não corta vento.</b>
   É a peça mais barata e mais versátil do conjunto (¥150–250 na Uniqlo, R$ 150–250 na Decathlon),
@@ -1622,13 +1583,13 @@ def main():
   </table></div>
 
   <h2>Os pés<span class="sub">Uma bota, um tênis leve, um chinelo. Nada além disso.</span></h2>
-  <p>O problema não é neve nas calçadas de Pequim — elas são limpas. É <b>gelo nas escadarias</b> da Muralha e de Huangshan,
-  <b>pedra polida</b> em Pingyao e chão molhado em Xangai. Tênis de São Paulo não resolve.</p>
+  <p>O problema não é neve nas calçadas de Pequim — elas são limpas. É <b>gelo nas escadarias</b> da Muralha e do Baidicheng,
+  <b>pedra polida</b> em Chengkan e chão molhado em Xangai. Tênis de São Paulo não resolve.</p>
   <ul class="tight">
     <li><b>Bota:</b> impermeável, cano médio, solado com cravos profundos, <b>meio número acima</b> para caber meia grossa</li>
     <li><b>Modelo:</b> trilha leve serve melhor que bota de neve, que é dura demais para cidade</li>
-    <li><b>Tênis leve:</b> vocês passam 10 dias no sul ameno e dentro de hotéis aquecidos</li>
-    <li><b>Crampon:</b> só se Huangshan entrar no roteiro — compra-se na China por ¥30–50</li>
+    <li><b>Tênis leve:</b> vocês passam duas semanas de Chongqing a Xangai, entre 6 °C e 15 °C, e dentro de hotéis aquecidos</li>
+    <li><b>Crampon:</b> só se a subida ao Huangshan for incluída — compra-se na China por ¥30–50</li>
   </ul>
 
   <h2>Plano de compra<span class="sub">Para não desembarcar a −7 °C sem nada.</span></h2>
@@ -1675,12 +1636,8 @@ def main():
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const CIDADES = {pontos_json};
-const anel = ["pequim","datong","pingyao","xian","chongqing","changsha","xangai","hangzhou","nanjing","pequim"];
-const variantes = [
-  {{cor:"#2f6b4f", ids:["chongqing","zhangjiajie","changsha"]}},
-  {{cor:"#1f6f8b", ids:["changsha","guilin","xangai"]}},
-  {{cor:"#7a4b2a", ids:["hangzhou","huangshan","nanjing"]}}
-];
+const anel = ["pequim","datong","xian","chongqing","fengjie","zhangjiajie","chengkan","xangai","pequim"];
+const variantes = [];
 const byId = Object.fromEntries(CIDADES.map(c => [c.id, c]));
 const map = L.map('map', {{scrollWheelZoom:false}}).setView([33.5, 113], 4);
 L.tileLayer('https://{{s}}.tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png', {{maxZoom:18, attribution:'&copy; OpenStreetMap'}}).addTo(map);

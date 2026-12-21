@@ -27,7 +27,7 @@ def gmaps(q):
 
 
 CIDADES = [
-    dict(id="pequim", nome="Pequim", emoji="🏯", noites=7, datas="30/12 – 06/01",
+    dict(id="pequim", nome="Pequim", emoji="🏯", noites=7, datas="30/12 – 06/01 e 25 – 26/01",
          lat=39.9042, lon=116.4074, img="pequim.jpg",
          cap="Cidade Proibida vista do Parque Jingshan",
          resumo="Sete noites no centro do poder: o império na Cidade Proibida e no Templo do Céu, o século XX no "
@@ -74,24 +74,7 @@ CIDADES = [
          dicas=["Separar Yungang e Templo Suspenso em períodos diferentes do dia: são 1h15 um do outro",
                 "Roupa de frio extremo: é o ponto mais frio do roteiro"],
          hoteis=None),
-    dict(id="pingyao", nome="Pingyao", emoji="🏮", noites=2, datas="08 – 10/01",
-         lat=37.2000, lon=112.1800, img="pingyao.jpg",
-         cap="Pingyao, cidade murada",
-         resumo="Uma cidade do século XIX inteira, dentro de 6 km de muro Ming, sem carros. Aqui nasceu o "
-                "primeiro banco da China.",
-         atracoes=[
-             ("Muralha Ming", "1h30", "≈ ¥125 (passe de 3 dias)",
-              "8:00–18:00 · o passe cobre os principais edifícios", "Pingyao Ancient City Wall"),
-             ("Rishengchang", "1 h", "incluso no passe",
-              "8:00–18:00 · primeira casa bancária da China (1823)", "Rishengchang Pingyao"),
-             ("Templo Shuanglin", "1 h", "≈ ¥35", "8:00–18:00 · esculturas pintadas · 6 km da cidade", "Shuanglin Temple Pingyao"),
-             ("Casas de mercadores (Wang/Qiao)", "meio dia", "≈ ¥60 cada",
-              "8:00–18:00 · fora da cidade, precisa de carro", "Wang Family Compound Shanxi"),
-         ],
-         dicas=["Passe de 3 dias vale a pena mesmo com 2 noites",
-                "Andar de noite dentro da cidade murada, quando o turismo interno vai embora"],
-         hoteis=None),
-    dict(id="xian", nome="Xi'an", emoji="🏛️", noites=3, datas="10 – 13/01",
+    dict(id="xian", nome="Xi'an", emoji="🏛️", noites=3, datas="08 – 11/01",
          lat=34.3416, lon=108.9398, img="xian.jpg",
          cap="Exército de Terracota, 210 a.C.",
          resumo="Capital de 13 dinastias e marco zero da China unificada. Um dia para a Terracota, um para a "
@@ -112,7 +95,7 @@ CIDADES = [
          dicas=["Monte Hua em dia sem neve prevista: com gelo, a passarela fecha",
                 "Muralha ao entardecer, de bicicleta"],
          hoteis=None),
-    dict(id="chongqing", nome="Chongqing", emoji="🌉", noites=2, datas="13 – 15/01",
+    dict(id="chongqing", nome="Chongqing", emoji="🌉", noites=3, datas="11 – 14/01",
          lat=29.5630, lon=106.5516, img="chongqing.jpg",
          cap="Chongqing sobre o Yangtzé",
          resumo="Capital da China na guerra (1937-46) e a cidade vertical: metrô atravessando prédios, elevador "
@@ -128,29 +111,36 @@ CIDADES = [
               "1h30 de carro · UNESCO · 50 mil imagens budistas e taoístas", "Dazu Rock Carvings"),
              ("Estação Liziba", "30 min", "grátis (metrô)",
               "Linha 2 · o trem atravessa o 6º ao 8º andar de um prédio", "Liziba Station Chongqing"),
+             ("Ciqikou", "2 h", "grátis",
+              "Cidade alta de pedra, do século XII · melhor de manhã", "Ciqikou Ancient Town Chongqing"),
+             ("Mirante do Nanshan (Yikeshu)", "noite", "≈ ¥20",
+              "Subir de teleférico ou carro · a cidade empilhada em frente", "Nanshan Yikeshu Viewing Platform"),
          ],
          dicas=["Hotpot de Chongqing é mais apimentado que o de Sichuan: pedir “menos pimenta” (微辣)",
                 "A cidade é vertical: contar com escadarias e ladeiras mesmo em trechos curtos"],
          hoteis=None),
-    dict(id="changsha", nome="Changsha", emoji="🌶️", noites=2, datas="15 – 17/01 (A: 18 – 20/01)",
-         lat=28.2282, lon=112.9388, img="changsha.jpg",
-         cap="Pavilhão Aiwan, monte Yuelu",
-         resumo="Academia Yuelu (976) e a cozinha mais apimentada do país. De lá sai o desvio para Hengshan, "
-                "se quisermos outra subida.",
+    dict(id="fengjie", nome="Fengjie", emoji="⛰️", noites=1, datas="14 – 15/01",
+         lat=31.0434, lon=109.5705, img="fengjie.jpg",
+         cap="Garganta de Qutang, vista do Banco de Baidi",
+         resumo="Onde o Yangtzé aperta entre paredes de 1.000 m: o Banco de Baidi e a Garganta de Qutang, a "
+                "primeira das Três Gargantas — a paisagem da nota de ¥10. Também a cidade de Still Life, "
+                "de Jia Zhangke.",
          atracoes=[
-             ("Academia Yuelu", "2 h", "≈ ¥40",
-              "7:30–18:00 · campus universitário mais antigo em atividade", "Yuelu Academy Changsha"),
-             ("Museu de Hunan", "3 h", "grátis com reserva",
-              "Fecha às segundas · múmia de Lady Dai, 2.100 anos", "Hunan Museum Changsha"),
-             ("Ilha Laranja", "2 h", "grátis",
-              "Aberto o dia todo · caminhada e o poema de Mao no rio", "Orange Isle Changsha"),
-             ("Hengshan (Nanyue)", "dia inteiro", "≈ ¥80 + teleférico",
-              "40 min de trem-bala + ônibus · 1.300 m de subida", "Mount Heng Hunan"),
+             ("Banco de Baidi (白帝城)", "2 h", "≈ ¥60 (nov–fev)",
+              "7:40–17:30, última entrada 17:30 · escadaria até o alto · ingresso mais barato no inverno · o templo de Liu Bei e o que resta da cidade que Li Bai deixou de madrugada",
+              "Baidicheng Fengjie"),
+             ("Garganta de Qutang / Kuimen", "1 h", "incluído",
+              "Mirante do outro lado da ponte · o desfiladeiro que está impresso na nota de ¥10",
+              "Kuimen Qutang Gorge"),
+             ("Margem do Yangtzé e cidade nova", "1 h", "grátis",
+              "A cidade velha está debaixo d'água desde 2003 — o que ficou é a escadaria, o cais e o movimento dos barcos",
+              "Fengjie Yangtze River"),
          ],
-         dicas=["Cozinha de Hunan: pedir “pouco picante” não resolve — provar aos poucos",
-                "Shaoshan (cidade natal de Mao) a 1h, se houver interesse político"],
+         dicas=["Compra do ingresso com passaporte; o valor cai para ¥60 entre novembro e fevereiro",
+                "Neve e gelo na escadaria do Baidicheng: é o mesmo degrau de sempre, só que escorregadio",
+                "O G2431 para Zhangjiajie sai 09:10 — dormir perto da estação, não no centro antigo"],
          hoteis=None),
-    dict(id="xangai", nome="Xangai", emoji="🏙️", noites=3, datas="20 – 23/01 (C: 17 – 22/01)",
+    dict(id="xangai", nome="Xangai", emoji="🏙️", noites=5, datas="20 – 25/01",
          lat=31.2304, lon=121.4737, img="xangai.jpg",
          cap="O Bund",
          resumo="A outra China: cais colonial, Concessão Francesa, arte contemporânea no West Bund — e um dia "
@@ -166,42 +156,15 @@ CIDADES = [
               "8:45–16:45 · cidade antiga ao redor", "Yu Garden Shanghai"),
              ("Suzhou (bate-volta)", "dia inteiro", "trem ≈ ¥40 cada way",
               "25 min de trem-bala · jardins UNESCO e canais", "Humble Administrator's Garden Suzhou"),
+             ("Tianzifang e Xintiandi", "meio dia", "grátis",
+              "Beco de shikumen virou ateliê e café · melhor à tarde", "Tianzifang Shanghai"),
+             ("West Bund", "meio dia", "museus ¥0–100",
+              "Oiça de arte contemporânea na antiga área dos estaleiros · Long Museum, Tank", "West Bund Shanghai"),
          ],
          dicas=["Reservar museus com passaporte no dia anterior",
                 "Suzhou: escolher 2 jardins, não 4 — são parecidos e cansam"],
          hoteis=None),
-    dict(id="hangzhou", nome="Hangzhou", emoji="🍵", noites=1, datas="23 – 24/01",
-         lat=30.2741, lon=120.1551, img="hangzhou.jpg",
-         cap="Lago Oeste",
-         resumo="O lugar mais pintado da China, a 1h de Xangai: Lago Oeste, templo Lingyin e chá Longjing com "
-                "os produtores.",
-         atracoes=[
-             ("Lago Oeste", "meio dia", "grátis",
-              "Aberto o dia todo · alugar bicicleta na margem", "West Lake Hangzhou"),
-             ("Templo Lingyin", "2h30", "≈ ¥75 (entrada + templo)",
-              "7:00–18:00 · 300 arhats esculpidos na rocha", "Lingyin Temple Hangzhou"),
-             ("Campos de chá Longjing", "2 h", "grátis (degustação paga)",
-              "Meijiawu · provar com os produtores", "Meijiawu Tea Village"),
-         ],
-         dicas=["Uma noite é pouco: priorizar Lago Oeste ao entardecer e Lingyin de manhã"],
-         hoteis=None),
-    dict(id="nanjing", nome="Nanjing", emoji="🕯️", noites=1, datas="24 – 25/01",
-         lat=32.0603, lon=118.7969, img="nanjing.jpg",
-         cap="Nanjing",
-         resumo="Capital de seis dinastias e palco do episódio mais duro da história moderna chinesa. Uma noite, "
-                "mas que fecha o arco político.",
-         atracoes=[
-             ("Memorial do Massacre de 1937", "2h30", "grátis com reserva",
-              "Fecha às segundas · 8:30–16:30 · austero, indispensável", "Memorial Hall of the Victims in Nanjing Massacre"),
-             ("Muralha Ming", "2 h", "≈ ¥30",
-              "8:30–17:00 · trecho de Zhonghua Gate", "Zhonghua Gate Nanjing"),
-             ("Mausoléu de Sun Yat-sen", "2 h", "grátis com reserva",
-              "8:30–17:00 · fecha às segundas", "Sun Yat-sen Mausoleum Nanjing"),
-         ],
-         dicas=["Chegar de trem de Xangai/Hangzhou e sair para Pequim no dia seguinte",
-                "O memorial exige reserva e não é lugar de foto"],
-         hoteis=None),
-    dict(id="zhangjiajie", nome="Zhangjiajie", emoji="🌄", noites=3, datas="15 – 18/01 (opção A)",
+    dict(id="zhangjiajie", nome="Zhangjiajie", emoji="🌄", noites=3, datas="15 – 18/01",
          lat=29.1170, lon=110.4790, img="zhangjiajie.jpg",
          cap="Zhangjiajie National Forest Park",
          resumo="As montanhas de Avatar: mais de 3 mil pilares de arenito cobertos de pinheiros. O desvio mais "
@@ -219,37 +182,24 @@ CIDADES = [
          dicas=["Em janeiro, 52% dos dias têm céu encoberto: reservar 3 dias para garantir um dia aberto",
                 "Dormir dentro do parque (Wulingyuan) economiza 1h de traslado por dia"],
          hoteis=None),
-    dict(id="guilin", nome="Guilin / Yangshuo", emoji="🛶", noites=3, datas="17 – 20/01 (opção B)",
-         lat=25.2736, lon=110.2900, img="yangshuo.jpg",
-         cap="Rio Li, em Yangshuo",
-         resumo="Karst, rio e bicicleta. O clima mais ameno da viagem e o único lugar do roteiro com arrozais.",
+    dict(id="chengkan", nome="Chengkan", emoji="🏘️", noites=2, datas="18 – 20/01",
+         lat=29.9240, lon=118.2797, img="chengkan.jpg",
+         cap="Chengkan, a vila em plano de baguá",
+         resumo="Vila de 1.200 anos no distrito de Huizhou, desenhada pelos irmãos Luo segundo o baguá: dois "
+                "salões Ming, o rio correndo entre as casas e as lanternas de peixe que saem à noite. Base para "
+                "duas noites sem pressa, a 25 min da estação de Huangshan Norte.",
          atracoes=[
-             ("Cruzeiro no Rio Li", "4 h", "≈ ¥215–270",
-              "Saídas de manhã de Guilin a Yangshuo · 4h de barco", "Li River Cruise Guilin"),
-             ("Bicicleta em Yangshuo", "meio dia", "≈ ¥50/dia",
-              "Alugar na vila · rota do rio Yulong", "Yangshuo Yulong River"),
-             ("Terraços de Longji", "dia inteiro", "≈ ¥80–100",
-              "2h de carro · em janeiro os terraços estão secos", "Longji Rice Terraces Longsheng"),
-             ("Caverna da Flauta de Junco", "2 h", "≈ ¥90",
-              "8:00–17:30 · iluminação artificial, mais espetáculo que natureza", "Reed Flute Cave Guilin"),
+             ("Vila de Chengkan (呈坎)", "3 h", "≈ ¥107 (¥95–103 online)",
+              "7:30–17:30, última entrada 17:00 · o plano das ruas é um octógono, dá para se perder · salões Ming e a ponte Huanxiu",
+              "Chengkan Village Anhui"),
+             ("Salão de Luo Dongshu (罗东舒祠)", "1 h", "incluído",
+              "O maior salão ancestral de Huizhou · teto de caixotões no Baolun Pavilion", "Luo Dongshu Ancestral Hall"),
+             ("Xixinan", "2 h", "grátis",
+              "Vila vizinha a 10 min da estação · cafés, campo e o rio Fengle · boa para a tarde", "Xixinan Village Anhui"),
          ],
-         dicas=["Base em Yangshuo, não em Guilin: a paisagem está na vila",
-                "Voo Guilin → Xangai resolve o trecho longo até o delta"],
-         hoteis=None),
-    dict(id="huangshan", nome="Huangshan", emoji="⛰️", noites=1, datas="23 – 24/01 (opção C)",
-         lat=30.1340, lon=118.1610, img="huangshan.jpg",
-         cap="Huangshan (Montanha Amarela)",
-         resumo="O mar de nuvens: picos de granito, pinheiros e escadarias. Em janeiro, geada e pouca gente.",
-         atracoes=[
-             ("Picos (Yuping/Beihai)", "1 dia e meio", "≈ ¥150–190 + teleférico ≈ ¥80",
-              "Abre 6:30 · subir de teleférico e descer a pé, ou o contrário", "Huangshan Yellow Mountain"),
-             ("Nascer do sol no alto", "—", "incluso",
-              "Dormir no topo (hotéis caros) ou descer de madrugada", "Huangshan sunrise"),
-             ("Aldeias de Hongcun / Xidi", "meio dia", "≈ ¥104 cada",
-              "UNESCO · cenário de “O Tigre e o Dragão”", "Hongcun Village Anhui"),
-         ],
-         dicas=["Gelo nas escadarias: crampon é obrigatório em janeiro",
-                "Deixar a mala no hotel da base e subir só com mochila"],
+         dicas=["As lanternas de peixe (鱼灯) saem à noite na vila e em Xixinan em datas de festa — confirmar com o hotel no dia",
+                "Quem quiser dormir no meio do parque: Chengkan é a vila, não a cidade; os hotéis são pousadas pequenas, reservar cedo",
+                "Traslado da estação de Huangshan Norte é carro ou Didi (~40 min, ¥120–150)"],
          hoteis=None),
 ]
 
@@ -352,30 +302,22 @@ def svg_schema():
     for y in range(40, h, 26):
         p.append(f'<line x1="20" y1="{y}" x2="{w-20}" y2="{y}" stroke="#eef1f4"/>')
 
-    anel = ["pequim", "datong", "pingyao", "xian", "chongqing", "changsha", "xangai",
-            "hangzhou", "nanjing", "pequim"]
+    anel = ["pequim", "datong", "xian", "chongqing", "fengjie", "zhangjiajie", "chengkan", "xangai", "pequim"]
     d = " ".join(("M" if i == 0 else "L") + "%.0f,%.0f" % xy(pts[n][0], pts[n][1]) for i, n in enumerate(anel))
     p.append(f'<path d="{d}" fill="none" stroke="#12263a" stroke-width="3" stroke-linejoin="round"/>')
-    for cor, seq in (("#2f6b4f", ["chongqing", "zhangjiajie", "changsha"]),
-                     ("#1f6f8b", ["changsha", "guilin", "xangai"]),
-                     ("#7a4b2a", ["hangzhou", "huangshan", "nanjing"])):
-        dd = " ".join(("M" if i == 0 else "L") + "%.0f,%.0f" % xy(pts[n][0], pts[n][1]) for i, n in enumerate(seq))
-        p.append(f'<path d="{dd}" fill="none" stroke="{cor}" stroke-width="2.5" stroke-dasharray="7 5"/>')
 
-    rot = {"pequim": (12, -6, "start"), "datong": (10, -10, "start"), "pingyao": (11, 5, "start"),
-           "xian": (11, 5, "start"), "chongqing": (11, 16, "start"), "zhangjiajie": (-11, 5, "end"),
-           "changsha": (11, 15, "start"), "guilin": (11, 16, "start"), "xangai": (-12, -8, "end"),
-           "hangzhou": (-12, 14, "end"), "huangshan": (-11, 15, "end"), "nanjing": (12, -8, "start")}
+    rot = {"pequim": (12, -6, "start"), "datong": (10, -10, "start"),
+           "xian": (11, 5, "start"), "chongqing": (10, 26, "start"), "fengjie": (11, -10, "start"),
+           "zhangjiajie": (0, 26, "middle"), "chengkan": (-6, -14, "end"), "xangai": (0, 26, "middle")}
     for cid, (lon, lat, nome) in pts.items():
         x, y = xy(lon, lat)
-        cor = {"zhangjiajie": "#2f6b4f", "guilin": "#1f6f8b", "huangshan": "#7a4b2a"}.get(cid, "#12263a")
+        cor = {"fengjie": "#0e7490", "chengkan": "#a16207"}.get(cid, "#12263a")
         p.append(f'<circle cx="{x}" cy="{y}" r="6" fill="#fff" stroke="{cor}" stroke-width="3"/>')
         dx, dy, anc = rot[cid]
         p.append(f'<text x="{x+dx}" y="{y+dy}" font-size="13.5" font-weight="600" fill="#23262b" '
                  f'text-anchor="{anc}" font-family="system-ui,sans-serif">{nome}</text>')
-    p.append('<rect x="20" y="18" width="186" height="104" rx="10" fill="#fff" stroke="#e3e6ea"/>')
-    for i, (cor, dash, txt) in enumerate([("#12263a", "", "trajeto comum"), ("#2f6b4f", "7 5", "A · Zhangjiajie"),
-                                          ("#1f6f8b", "7 5", "B · Guilin"), ("#7a4b2a", "7 5", "C · Huangshan")]):
+    p.append('<rect x="20" y="18" width="186" height="56" rx="10" fill="#fff" stroke="#e3e6ea"/>')
+    for i, (cor, dash, txt) in enumerate([("#12263a", "", "trajeto de trem")]):
         y = 42 + i * 22
         da = f' stroke-dasharray="{dash}"' if dash else ""
         p.append(f'<line x1="34" y1="{y}" x2="62" y2="{y}" stroke="{cor}" stroke-width="3"{da}/>')
@@ -670,14 +612,12 @@ document.querySelectorAll('nav.tabs button').forEach(btn => {{
     print("salvo:", out, round(os.path.getsize(out) / 1024 / 1024, 2), "MB")
 
 
-DATA_IN = {"pequim": "2026-12-30", "datong": "2027-01-06", "pingyao": "2027-01-08",
-           "xian": "2027-01-10", "chongqing": "2027-01-13", "changsha": "2027-01-15",
-           "xangai": "2027-01-20", "hangzhou": "2027-01-23", "nanjing": "2027-01-24",
-           "zhangjiajie": "2027-01-15", "guilin": "2027-01-17", "huangshan": "2027-01-23"}
-DATA_OUT = {"pequim": "2027-01-06", "datong": "2027-01-08", "pingyao": "2027-01-10",
-            "xian": "2027-01-13", "chongqing": "2027-01-15", "changsha": "2027-01-17",
-            "xangai": "2027-01-23", "hangzhou": "2027-01-24", "nanjing": "2027-01-25",
-            "zhangjiajie": "2027-01-18", "guilin": "2027-01-20", "huangshan": "2027-01-24"}
+DATA_IN = {"pequim": "2026-12-30", "datong": "2027-01-06", "xian": "2027-01-08",
+           "chongqing": "2027-01-11", "fengjie": "2027-01-14", "zhangjiajie": "2027-01-15",
+           "chengkan": "2027-01-18", "xangai": "2027-01-20"}
+DATA_OUT = {"pequim": "2027-01-06", "datong": "2027-01-08", "xian": "2027-01-11",
+            "chongqing": "2027-01-14", "fengjie": "2027-01-15", "zhangjiajie": "2027-01-18",
+            "chengkan": "2027-01-20", "xangai": "2027-01-25"}
 
 if __name__ == "__main__":
     main()
