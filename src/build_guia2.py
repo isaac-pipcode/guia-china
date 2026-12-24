@@ -1043,7 +1043,7 @@ def main():
              video_id="8kMs2rlHMuU",
              insights=[
                  "<b>Neve em Pequim é rara e transforma a cidade</b> — a −4 °C / −10 °C ela mostra a Cidade Proibida, o Templo do Céu e os parques cobertos de branco. Em compensação, o chão fica escorregadio: sapato com sola boa importa.",
-                 "<b>Cidade Proibida exige ingresso comprado com 5 a 7 dias de antecedência</b> — sem ele não se entra, e não há bilheteria para vender na hora. Elas descobriram isso na porta e ficaram do lado de fora.",
+                 "<b>Cidade Proibida exige ingresso comprado com 7 dias de antecedência, às 20:00 de Pequim</b> — sem ele não se entra, e não há bilheteria para vender na hora. Muita gente descobriu isso na porta e ficou do lado de fora.",
                  "<b>Dentro da Cidade Proibida o caminho é de mão única</b>, da entrada sul para a saída norte: não dá para voltar atrás.",
                  "<b>Templo do Céu custa ¥28 por pessoa</b> (o combinado com o complexo sai um pouco mais). Elas chegaram ao meio-dia e pegaram fila para foto — a lição que tiram é ir cedo, que é o que o nosso roteiro já faz.",
                  "<b>Museu Nacional de Arte da China (NAMOC)</b>: ¥30 para visitar, prédio cercado de água, perto da praça. Boa opção de arte para uma tarde fria — incluímos na lista de Pequim.",
@@ -1306,10 +1306,11 @@ def main():
 
   <h3>Reservas que não podem escorregar</h3>
   <ul class="tight">
-    <li><b>25/12/2026</b> — Cidade Proibida (visita 02/01), janela de 7 dias, com passaporte</li>
-    <li><b>29/12/2026</b> — Museu Nacional (visita 05/01)</li>
+    <li><b>agora</b> — concerto de 31/12 no NCPA (ingressos nominais, com passaporte; o de 22:40 custa ¥180–380)</li>
     <li><b>22/12/2026</b> — trem Pequim → Datong (06/01)</li>
     <li><b>24/12/2026</b> — trem Datong → Xi'an (08/01)</li>
+    <li><b>25/12/2026, 09:00 de Brasília</b> — Cidade Proibida para 01/01: vende às 20:00 de Pequim, 7 dias antes, e esgota em minutos. Reservar também a praça Tiananmen (grátis, 1–7 dias)</li>
+    <li><b>29/12/2026</b> — Museu Nacional (visita 05/01)</li>
     <li><b>30/12/2026</b> — trem Chongqing → Fengjie (14/01)</li>
     <li><b>31/12/2026</b> — G2431 Fengjie → Zhangjiajie (15/01), único do dia</li>
     <li><b>03/01/2027</b> — trem Zhangjiajie → Chengkan (18/01)</li>
