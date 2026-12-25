@@ -1309,7 +1309,8 @@ def main():
     <li><b>agora</b> — concerto de 31/12 no NCPA: comprar pelo mini-programa 国家大剧院智慧管家 (WeChat) ou pelo site chinês (o cadastro pede celular; em documento, a opção "其他证件" aceita passaporte). Retirada por QR code ou nº do pedido na bilheteria do Portão Norte. Ingresso nominal, sem troca nem devolução</li>
     <li><b>22/12/2026</b> — trem Pequim → Datong (06/01)</li>
     <li><b>24/12/2026</b> — trem Datong → Xi'an (08/01)</li>
-    <li><b>25/12/2026, 09:00 de Brasília</b> — Cidade Proibida para 01/01: vende às 20:00 de Pequim, 7 dias antes, e esgota em minutos. Reservar também a praça Tiananmen (grátis, 1–7 dias)</li>
+    <li><b>feito</b> — Cidade Proibida para 01/01, sessão da manhã, e Muralha de 04/01</li>
+    <li><b>até 31/12</b> — praça Tiananmen para 01/01, turno da tarde: grátis, 1–7 dias antes, pelo mini-programa (nome e passaporte de cada um; o portal web não aceita celular estrangeiro)</li>
     <li><b>29/12/2026</b> — Museu Nacional (visita 05/01)</li>
     <li><b>30/12/2026</b> — trem Chongqing → Fengjie (14/01)</li>
     <li><b>31/12/2026</b> — G2431 Fengjie → Zhangjiajie (15/01), único do dia</li>
