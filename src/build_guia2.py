@@ -1313,7 +1313,8 @@ def main():
     <li><b>31/12/2026</b> — G2431 Fengjie → Zhangjiajie (15/01), único do dia</li>
     <li><b>03/01/2027</b> — trem Zhangjiajie → Chengkan (18/01)</li>
     <li><b>10/01/2027</b> — trem Xangai → Pequim (25/01)</li>
-    <li><b>27/12, 07:00 de Brasília</b> — Museu de Ciência para 03/01: ¥30, abre 7 dias antes às 18:00 de Pequim. Museu da Capital (02/01) e NAMOC (31/12) são grátis e abrem 1–7 dias antes, com passaporte</li>
+    <li><b>26/12, 10:00 de Brasília</b> — Palácio de Verão para 02/01: ¥20, abre 1–7 dias antes às 21:00 de Pequim, no mini-programa 颐和园官方在线购票 (ou no 畅游公园)</li>
+    <li><b>27/12, 07:00 de Brasília</b> — Museu de Ciência para 03/01: ¥30, abre 7 dias antes às 18:00 de Pequim, no mini-programa 中国科学技术馆票务系统</li>
   </ul>
   <a class="btn" href="https://intl.dpm.org.cn" target="_blank" rel="noopener">Cidade Proibida</a>
   <a class="btn ghost" href="http://en.chnmuseum.cn" target="_blank" rel="noopener">Museu Nacional</a>
