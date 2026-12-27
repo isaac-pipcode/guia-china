@@ -1306,16 +1306,14 @@ def main():
 
   <h3>Reservas que não podem escorregar</h3>
   <ul class="tight">
-    <li><b>agora</b> — concerto de 31/12 no NCPA: comprar pelo mini-programa 国家大剧院智慧管家 (WeChat) ou pelo site chinês (o cadastro pede celular; em documento, a opção "其他证件" aceita passaporte). Retirada por QR code ou nº do pedido na bilheteria do Portão Norte. Ingresso nominal, sem troca nem devolução</li>
-    <li><b>22/12/2026</b> — trem Pequim → Datong (06/01)</li>
-    <li><b>24/12/2026</b> — trem Datong → Xi'an (08/01)</li>
-    <li><b>feito</b> — Cidade Proibida para 01/01, sessão da manhã, e Muralha de 04/01</li>
-    <li><b>até 31/12</b> — praça Tiananmen para 01/01, turno da tarde: grátis, 1–7 dias antes, pelo mini-programa (nome e passaporte de cada um; o portal web não aceita celular estrangeiro)</li>
+    <li><b>feito</b> — Cidade Proibida 01/01 (sessão da manhã), Muralha de 04/01 e praça Tiananmen 01/01, turno do fim da tarde, portão 07 (sul)</li>
+    <li><b>agora</b> — concerto de 31/12 no NCPA: pelo mini-programa 国家大剧院智慧管家 (WeChat) ou pelo site chinês (o cadastro pede celular; em documento, a opção "其他证件" aceita passaporte). Retirada por QR code ou nº do pedido na bilheteria do Portão Norte. Ingresso nominal, sem troca nem devolução</li>
     <li><b>29/12/2026</b> — Museu Nacional (visita 05/01)</li>
     <li><b>30/12/2026</b> — trem Chongqing → Fengjie (14/01)</li>
     <li><b>31/12/2026</b> — G2431 Fengjie → Zhangjiajie (15/01), único do dia</li>
     <li><b>03/01/2027</b> — trem Zhangjiajie → Chengkan (18/01)</li>
     <li><b>10/01/2027</b> — trem Xangai → Pequim (25/01)</li>
+    <li><b>se quiserem extras</b> — 科技馆 03/01: ¥30, reserva 7 dias antes às 18h; 中国电影博物馆 05/01: grátis, reserva 5 dias antes às 19h pelo 影博之友; 中国美术馆: grátis, 1–7 dias</li>
   </ul>
   <a class="btn" href="https://intl.dpm.org.cn" target="_blank" rel="noopener">Cidade Proibida</a>
   <a class="btn ghost" href="http://en.chnmuseum.cn" target="_blank" rel="noopener">Museu Nacional</a>
