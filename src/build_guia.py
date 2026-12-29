@@ -64,7 +64,7 @@ CIDADES = [
                 "Muralha em 04/01: segunda, museus fechados, Mubus das 8:00 do Dongzhimen C",
                 "Templo do Céu em 01/01 à tarde: salões fecham 16:30"],
          hoteis=[("Happy Dragon Alley Hotel — reservado", "30/12–06/01 · R$ 5.852,72",
-                  "Dongsi — 2 quartos twin, confirmação 6094.687.615, não reembolsável"),
+                  "东四九条78号 · 东城区 — Dongsi Jiutiao 78, metrô 张自忠路 (linha 5) saída C, 2 quartos twin, conf. 6094.687.615, não reembolsável"),
                  ("Ascott Raffles City Beijing", "5★ · 4,5 (70)", "Dongzhimen — apartamento com cozinha, piscina"),
                  ("Holiday Inn Express Dongzhimen", "4★ · 4,4 (229)", "Dongzhimen — quartos twin, café da manhã"),
                  ("Shichahai Shadow Art Hotel", "4★ · 4,6 (89)", "Gulou — hutong com teatro de sombras")]),
