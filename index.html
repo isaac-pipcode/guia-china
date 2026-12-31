@@ -261,6 +261,17 @@ table.trad tbody tr:hover td{background:#f4f8fb}
   .cday.trip .cn{font-size:8px}
   .cday{min-height:52px}
 }
+
+/* ---------- caderno de mandarim ---------- */
+.aula{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+.aula h3{margin:0 0 6px;font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.aula .num{display:inline-block;width:26px;height:26px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;text-align:center;line-height:26px;font-size:13px}
+.aula .dur{color:var(--muted);font-size:13px;font-weight:500}
+.aula .play{margin-top:10px;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.aula .play.on{background:var(--ink)}
+.aula .list{margin:8px 0 0;padding-left:18px;color:#334155}
+.aula .list li{margin:5px 0}
+.aula .zh{font-size:17px;font-weight:600}
 </style>
 </head>
 <body>
@@ -298,6 +309,7 @@ table.trad tbody tr:hover td{background:#f4f8fb}
     <a role="tab" href="#passeios" data-tab="passeios" aria-selected="false">Passeios<span>ingressos e horários</span></a>
     <a role="tab" href="#mala" data-tab="mala" aria-selected="false">Mala<span>o que levar</span></a>
     <a role="tab" href="#tradutor" data-tab="tradutor" aria-selected="false">Tradutor<span>frases em chinês</span></a>
+    <a role="tab" href="#caderno" data-tab="caderno" aria-selected="false">Caderno de mandarim<span>lições em áudio</span></a>
     <a role="tab" href="#conversor" data-tab="conversor" aria-selected="false">Conversor<span>yuan ⇄ real</span></a>
     <a role="tab" href="#videos" data-tab="videos" aria-selected="false">Referências<span>artigos e vídeos</span></a>
     <a role="tab" href="#preparo" data-tab="preparo" aria-selected="false">Preparo<span>custos e checklist</span></a>
@@ -1152,6 +1164,74 @@ table.trad tbody tr:hover td{background:#f4f8fb}
     <input id="livre" type="text" placeholder="Digite uma frase em português para traduzir">
     <a href="#" class="btn" id="btn-livre">Traduzir no Google</a>
   </div>
+</section>
+
+
+<section role="tabpanel" id="tab-caderno">
+  <h2>Caderno de mandarim<span class="sub">As quatro lições em áudio — toque no play e acompanhe o texto.</span></h2>
+  <p class="fine">O mesmo conteúdo do PDF entregue no grupo (<i>Caderno de Mandarim</i>), com o áudio tocando aqui mesmo.
+  A narração é em português e os exemplos em mandarim.</p>
+  <div id="aulas"><article class="aula">
+  <h3><span class="num">1</span>Pronúncia — os fonemas que mudam tudo<span class="dur">3:57</span></h3>
+  
+<ul class="list">
+<li><b>O h do pinyin não é sopro: é língua enrolada.</b> Sem h, a língua vai para a frente, atrás dos dentes de baixo, e o som fica fino.</li>
+<li><b>j</b> = “dj” de dia, sem vibrar <span class="zh">鸡 jī</span> · <b>q</b> = “tch” de tchau, com sopro <span class="zh">七 qī</span> · <b>x</b> = “ch” de xícara, mais fino <span class="zh">西 xī</span></li>
+<li><b>zh</b> = j enrolado <span class="zh">知 zhī</span> · <b>ch</b> = tch enrolado <span class="zh">吃 chī</span> · <b>sh</b> = “sh” do inglês enrolado <span class="zh">师 shī</span></li>
+<li><b>z</b> = “ds” · <b>c</b> = “ts” · <b>s</b> = “s”: <span class="zh">早餐 zǎocān</span> · <span class="zh">套餐 tàocān</span> · <span class="zh">四川 Sìchuān</span></li>
+<li>Depois de z, c, s, zh, ch, sh o <b>i</b> é quase mudo (um zumbido): <span class="zh">知 吃 师 字 次 四</span></li>
+<li>Depois de j, q, x, y o <b>u</b> soa <b>ü</b>: <span class="zh">去 qù</span> · <span class="zh">旅游 lǚyóu</span> · <span class="zh">需要 xūyào</span> · <span class="zh">女儿 nǚ'ér</span></li>
+<li><b>Tons mudam o lugar:</b> 山西 Shānxī ≠ 陕西 Shǎnxī · 西安 Xī'ān · 重庆 Chóngqìng</li>
+<li><b>Cidades:</b> <span class="zh">北京 上海 西安 重庆 张家界 成都 长沙 南京</span></li>
+<li><b>Rua:</b> <span class="zh">车站 chēzhàn</span> · <span class="zh">火车站 huǒchēzhàn</span> · <span class="zh">北京南站</span> · <span class="zh">地铁站 dìtiězhàn</span> · <span class="zh">机场 jīchǎng</span> · <span class="zh">酒店 jiǔdiàn</span> · <span class="zh">洗手间 xǐshǒujiān</span></li>
+<li><b>Frases:</b> <span class="zh">请问，地铁站在哪儿？</span> Qǐngwèn, dìtiězhàn zài nǎr? · <span class="zh">我要去北京南站。</span> Wǒ yào qù Běijīng Nánzhàn.</li>
+</ul>
+  <button class="play" type="button" data-src="audio/01_pronuncia.mp3">&#9654; Ouvir 3:57</button>
+</article><article class="aula">
+  <h3><span class="num">2</span>Saudações e cortesia<span class="dur">36 s</span></h3>
+  
+<ul class="list">
+<li><span class="zh">早上好</span> zǎoshang hǎo — bom dia · <span class="zh">下午好</span> xiàwǔ hǎo — boa tarde</li>
+<li><span class="zh">晚上好</span> wǎnshang hǎo — boa noite (ao cumprimentar) · <span class="zh">晚安</span> wǎn'ān — boa noite (só ao se despedir, antes de dormir)</li>
+<li><span class="zh">谢谢</span> xièxie — obrigado · <span class="zh">不客气</span> bù kèqi — de nada</li>
+</ul>
+  <button class="play" type="button" data-src="audio/02_saudacoes.mp3">&#9654; Ouvir 36 s</button>
+</article><article class="aula">
+  <h3><span class="num">3</span>As frases do Pedro<span class="dur">37 s</span></h3>
+  
+<ul class="list">
+<li><span class="zh">对不起</span> duìbuqǐ — desculpa / perdão</li>
+<li><span class="zh">借过</span> jièguò — com licença (para passar por alguém) · <span class="zh">请问</span> qǐngwèn — com licença (para perguntar)</li>
+<li><span class="zh">对不起，我不会说中文。</span> duìbuqǐ, wǒ bù huì shuō Zhōngwén — sinto muito, eu não falo chinês</li>
+<li><span class="zh">我叫佩德罗。</span> wǒ jiào Pèidéluó — meu nome é Pedro</li>
+<li><span class="zh">我听不懂。</span> wǒ tīng bu dǒng — eu não entendo</li>
+</ul>
+  <button class="play" type="button" data-src="audio/03_frases.mp3">&#9654; Ouvir 37 s</button>
+</article><article class="aula">
+  <h3><span class="num">4</span>Pergunta no balcão de ingressos<span class="dur">27 s</span></h3>
+  
+<ul class="list">
+<li><span class="zh">你好，我们四个人，请问现在还有票吗？</span> Nǐ hǎo, wǒmen sì gè rén, qǐngwèn xiànzài hái yǒu piào ma? — Olá, somos quatro pessoas; com licença, ainda há ingressos agora?</li>
+<li><span class="zh">四张票</span> sì zhāng piào — quatro ingressos (张 é o classificador de coisas planas: bilhetes, folhas)</li>
+</ul>
+  <button class="play" type="button" data-src="audio/04_ingresso.mp3">&#9654; Ouvir 27 s</button>
+</article></div>
+  <script>
+  (function(){
+    var pl = new Audio();
+    pl.preload = 'none';
+    function limpar(){ document.querySelectorAll('.aula .play').forEach(function(o){ o.classList.remove('on'); o.innerHTML = '&#9654; Ouvir ' + o.dataset.dur; }); }
+    document.querySelectorAll('.aula .play').forEach(function(b){
+      b.dataset.dur = b.textContent.replace('▶ Ouvir ', '').trim();
+      b.addEventListener('click', function(){
+        if (pl.src.indexOf(b.dataset.src) > -1 && !pl.paused) { pl.pause(); limpar(); return; }
+        limpar(); pl.src = b.dataset.src; pl.play();
+        b.classList.add('on'); b.innerHTML = '&#10074;&#10074; Pausar';
+      });
+    });
+    pl.addEventListener('ended', limpar);
+  })();
+  </script>
 </section>
 
 <section role="tabpanel" id="tab-videos">
