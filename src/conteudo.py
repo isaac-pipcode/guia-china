@@ -18,7 +18,7 @@ def dados_dia():
                     "Dormir cedo: o fuso é +11h e o primeiro dia começa cedo"),
                    ("31/12 qui", "Dia inteiro sem programa: dormir até tarde e almoço sem pressa (a cidade está cheia, é véspera)",
                     "Tarde livre no hotel: descanso e roupa separada para a noite",
-                    "Jantar às 19:00 em Qianmen e concerto de Ano Novo no NCPA: 22:40 no saguão pequeno (¥180–380) ou 23:00 com a badalada (¥280–1080); Didi de volta ~¥50"),
+                    "Jantar às 19:00 em Qianmen; depois, a virada jovem — bares da 鼓楼 (Tambor), 798 ou Huaxi LIVE Wukesong (ver Bares e festas); Didi de volta ~¥50"),
                    ("01/01 sex", "Cidade Proibida às 8:30, sessão da manhã (ingresso comprado) — entrar pelo Portão da Meridiana com o passaporte",
                     "Almoço, metrô até 前门 (linha 8) e praça Tiananmen pelo portão 07 (sul, lado oeste) às 15:00 — turno 降旗 reservado",
                     "A bandeira desce perto das 17h; depois a praça esvazia e fecha às 20:30"),

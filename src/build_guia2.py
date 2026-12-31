@@ -9,6 +9,8 @@ import os
 
 from PIL import Image
 
+from bares import html_bares  # noqa: E402
+
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # raiz do repo
 IMG = os.path.join(BASE, "img")
 DATA = os.path.join(BASE, "data")
@@ -167,6 +169,10 @@ table.trad tbody tr:hover td{background:#f4f8fb}
 .aula .list{margin:8px 0 0;padding-left:18px;color:#334155}
 .aula .list li{margin:5px 0}
 .aula .zh{font-size:17px;font-weight:600}
+.bar h3 .zh{font-weight:600;color:#8a2c1a}
+.bmeta{font-size:13.5px;color:#334155;margin:3px 0}
+.bmeta b{color:var(--ink)}
+h3.sep2{margin:26px 0 6px;font-size:17px}
 .aulasub{color:var(--muted);font-size:14px;margin:-2px 0 6px 34px}
 .aulaintro{font-size:14px;color:#334155;margin:10px 0 4px}
 table.trad.cad td{padding:8px 10px;vertical-align:top}
@@ -1228,6 +1234,7 @@ def main():
     <a role="tab" href="#trens" data-tab="trens" aria-selected="false">Trens<span>trechos internos</span></a>
     <a role="tab" href="#hoteis" data-tab="hoteis" aria-selected="false">Hospedagens<span>bairros e valores</span></a>
     <a role="tab" href="#passeios" data-tab="passeios" aria-selected="false">Passeios<span>ingressos e horários</span></a>
+    <a role="tab" href="#bares" data-tab="bares" aria-selected="false">Bares e festas<span>virada e noite</span></a>
     <a role="tab" href="#mala" data-tab="mala" aria-selected="false">Mala<span>o que levar</span></a>
     <a role="tab" href="#tradutor" data-tab="tradutor" aria-selected="false">Tradutor<span>frases em chinês</span></a>
     <a role="tab" href="#caderno" data-tab="caderno" aria-selected="false">Caderno de mandarim<span>lições em áudio</span></a>
@@ -1694,6 +1701,8 @@ def main():
     <a href="#" class="btn" id="btn-livre">Traduzir no Google</a>
   </div>
 </section>
+
+{html_bares()}
 
 {html_caderno()}
 
