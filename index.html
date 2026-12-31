@@ -272,6 +272,12 @@ table.trad tbody tr:hover td{background:#f4f8fb}
 .aula .list{margin:8px 0 0;padding-left:18px;color:#334155}
 .aula .list li{margin:5px 0}
 .aula .zh{font-size:17px;font-weight:600}
+.aulasub{color:var(--muted);font-size:14px;margin:-2px 0 6px 34px}
+.aulaintro{font-size:14px;color:#334155;margin:10px 0 4px}
+table.trad.cad td{padding:8px 10px;vertical-align:top}
+table.trad.cad td.zh{font-size:17px;font-weight:600;white-space:normal}
+table.trad.cad tbody tr{cursor:default}
+table.trad.cad tbody tr:hover td{background:transparent}
 </style>
 </head>
 <body>
@@ -1168,11 +1174,13 @@ table.trad tbody tr:hover td{background:#f4f8fb}
 
 
 <section role="tabpanel" id="tab-caderno">
-  <h2>Caderno de mandarim<span class="sub">As quatro lições em áudio — toque no play e acompanhe o texto.</span></h2>
-  <p class="fine">O mesmo conteúdo do PDF entregue no grupo (<i>Caderno de Mandarim</i>), com o áudio tocando aqui mesmo.
-  A narração é em português e os exemplos em mandarim.</p>
+  <h2>Caderno de mandarim<span class="sub">Sete situações da viagem, cada uma com o seu áudio — toque no play e acompanhe o texto.</span></h2>
+  <p class="fine">Mesmo conteúdo do PDF <i>Caderno de Mandarim</i>, organizado por situação: hotel, bar, compras, transporte, ingressos, emergência. A narração é em português; as frases, em mandarim.</p>
   <div id="aulas"><article class="aula">
-  <h3><span class="num">1</span>Pronúncia — os fonemas que mudam tudo<span class="dur">3:57</span></h3>
+  <h3><span class="num">1</span>Como ler o pinyin<span class="dur">3:56</span></h3>
+  <p class="aulasub">A base de tudo: he o h, e os três pares</p>
+  <button class="play" type="button" data-src="audio/01_pinyin.mp3" data-dur="3:56">&#9654; Ouvir</button>
+  <p class="aulaintro">Antes das situações, a pronúncia. É o que resolve metade da dificuldade.</p>
   
 <ul class="list">
 <li><b>O h do pinyin não é sopro: é língua enrolada.</b> Sem h, a língua vai para a frente, atrás dos dentes de baixo, e o som fica fino.</li>
@@ -1184,45 +1192,50 @@ table.trad tbody tr:hover td{background:#f4f8fb}
 <li><b>Tons mudam o lugar:</b> 山西 Shānxī ≠ 陕西 Shǎnxī · 西安 Xī'ān · 重庆 Chóngqìng</li>
 <li><b>Cidades:</b> <span class="zh">北京 上海 西安 重庆 张家界 成都 长沙 南京</span></li>
 <li><b>Rua:</b> <span class="zh">车站 chēzhàn</span> · <span class="zh">火车站 huǒchēzhàn</span> · <span class="zh">北京南站</span> · <span class="zh">地铁站 dìtiězhàn</span> · <span class="zh">机场 jīchǎng</span> · <span class="zh">酒店 jiǔdiàn</span> · <span class="zh">洗手间 xǐshǒujiān</span></li>
-<li><b>Frases:</b> <span class="zh">请问，地铁站在哪儿？</span> Qǐngwèn, dìtiězhàn zài nǎr? · <span class="zh">我要去北京南站。</span> Wǒ yào qù Běijīng Nánzhàn.</li>
 </ul>
-  <button class="play" type="button" data-src="audio/01_pronuncia.mp3">&#9654; Ouvir 3:57</button>
 </article><article class="aula">
-  <h3><span class="num">2</span>Saudações e cortesia<span class="dur">36 s</span></h3>
-  
-<ul class="list">
-<li><span class="zh">早上好</span> zǎoshang hǎo — bom dia · <span class="zh">下午好</span> xiàwǔ hǎo — boa tarde</li>
-<li><span class="zh">晚上好</span> wǎnshang hǎo — boa noite (ao cumprimentar) · <span class="zh">晚安</span> wǎn'ān — boa noite (só ao se despedir, antes de dormir)</li>
-<li><span class="zh">谢谢</span> xièxie — obrigado · <span class="zh">不客气</span> bù kèqi — de nada</li>
-</ul>
-  <button class="play" type="button" data-src="audio/02_saudacoes.mp3">&#9654; Ouvir 36 s</button>
+  <h3><span class="num">2</span>No hotel<span class="dur">1:48</span></h3>
+  <p class="aulasub">Check-in, quarto, bagagem, táxi</p>
+  <button class="play" type="button" data-src="audio/02_hotel.mp3" data-dur="1:48">&#9654; Ouvir</button>
+  <p class="aulaintro">Chegada, quarto e saída. O nome do hotel e o número da reserva a gente mostra na tela.</p>
+  <div class="tw"><table class="trad cad"><tbody><tr><td class="zh">你好，我预订了房间。</td><td class="py">Nǐ hǎo, wǒ yùdìng le fángjiān.</td><td>Olá, tenho uma reserva.</td></tr><tr><td class="zh">两个双床房。</td><td class="py">Liǎng gè shuāngchuáng fáng.</td><td>Dois quartos com duas camas de solteiro.</td></tr><tr><td class="zh">可以提前入住吗？</td><td class="py">Kěyǐ tíqián rùzhù ma?</td><td>Posso fazer o check-in mais cedo?</td></tr><tr><td class="zh">可以寄存行李吗？</td><td class="py">Kěyǐ jìcún xíngli ma?</td><td>Posso deixar a bagagem guardada?</td></tr><tr><td class="zh">几点退房？</td><td class="py">Jǐ diǎn tuìfáng?</td><td>A que horas é o check-out?</td></tr><tr><td class="zh">有无线网络吗？密码是多少？</td><td class="py">Yǒu wúxiàn wǎngluò ma? Mìmǎ shì duōshao?</td><td>Tem Wi-Fi? Qual é a senha?</td></tr><tr><td class="zh">还有热水吗？</td><td class="py">Hái yǒu rèshuǐ ma?</td><td>Ainda tem água quente?</td></tr><tr><td class="zh">可以多给一条毛巾吗？</td><td class="py">Kěyǐ duō gěi yī tiáo máojīn ma?</td><td>Pode dar mais uma toalha?</td></tr><tr><td class="zh">空调不工作了。</td><td class="py">Kōngtiáo bù gōngzuò le.</td><td>O ar-condicionado não está funcionando.</td></tr><tr><td class="zh">早餐几点开始？</td><td class="py">Zǎocān jǐ diǎn kāishǐ?</td><td>A que horas começa o café da manhã?</td></tr><tr><td class="zh">请帮我叫一辆出租车。</td><td class="py">Qǐng bāng wǒ jiào yī liàng chūzūchē.</td><td>Por favor, chame um táxi para mim.</td></tr></tbody></table></div>
 </article><article class="aula">
-  <h3><span class="num">3</span>As frases do Pedro<span class="dur">37 s</span></h3>
-  
-<ul class="list">
-<li><span class="zh">对不起</span> duìbuqǐ — desculpa / perdão</li>
-<li><span class="zh">借过</span> jièguò — com licença (para passar por alguém) · <span class="zh">请问</span> qǐngwèn — com licença (para perguntar)</li>
-<li><span class="zh">对不起，我不会说中文。</span> duìbuqǐ, wǒ bù huì shuō Zhōngwén — sinto muito, eu não falo chinês</li>
-<li><span class="zh">我叫佩德罗。</span> wǒ jiào Pèidéluó — meu nome é Pedro</li>
-<li><span class="zh">我听不懂。</span> wǒ tīng bu dǒng — eu não entendo</li>
-</ul>
-  <button class="play" type="button" data-src="audio/03_frases.mp3">&#9654; Ouvir 37 s</button>
+  <h3><span class="num">3</span>No bar e no restaurante<span class="dur">1:47</span></h3>
+  <p class="aulasub">Mesa, cardápio, pedido, conta</p>
+  <button class="play" type="button" data-src="audio/03_bar.mp3" data-dur="1:47">&#9654; Ouvir</button>
+  <p class="aulaintro">Do “mesa para quatro” até a conta. As duas palavras que mais salvam: 不要辣 e 打包.</p>
+  <div class="tw"><table class="trad cad"><tbody><tr><td class="zh">四位。</td><td class="py">Sì wèi.</td><td>Mesa para quatro.</td></tr><tr><td class="zh">有靠窗的座位吗？</td><td class="py">Yǒu kào chuāng de zuòwèi ma?</td><td>Tem mesa junto à janela?</td></tr><tr><td class="zh">请给我菜单。</td><td class="py">Qǐng gěi wǒ càidān.</td><td>O cardápio, por favor.</td></tr><tr><td class="zh">有英文菜单吗？</td><td class="py">Yǒu Yīngwén càidān ma?</td><td>Tem cardápio em inglês?</td></tr><tr><td class="zh">你推荐什么？</td><td class="py">Nǐ tuījiàn shénme?</td><td>O que você recomenda?</td></tr><tr><td class="zh">不要辣。</td><td class="py">Bù yào là.</td><td>Sem pimenta.</td></tr><tr><td class="zh">我不吃猪肉。</td><td class="py">Wǒ bù chī zhūròu.</td><td>Não como carne de porco.</td></tr><tr><td class="zh">两瓶啤酒。</td><td class="py">Liǎng píng píjiǔ.</td><td>Duas garrafas de cerveja.</td></tr><tr><td class="zh">一杯热水。</td><td class="py">Yī bēi rèshuǐ.</td><td>Um copo de água quente.</td></tr><tr><td class="zh">很好吃！</td><td class="py">Hěn hǎochī!</td><td>Está muito gostoso!</td></tr><tr><td class="zh">买单。</td><td class="py">Mǎidān.</td><td>A conta, por favor.</td></tr><tr><td class="zh">可以扫码支付吗？</td><td class="py">Kěyǐ sǎomǎ zhīfù ma?</td><td>Posso pagar pelo QR code?</td></tr><tr><td class="zh">打包。</td><td class="py">Dǎbāo.</td><td>Para viagem (embalar).</td></tr></tbody></table></div>
 </article><article class="aula">
-  <h3><span class="num">4</span>Pergunta no balcão de ingressos<span class="dur">27 s</span></h3>
-  
-<ul class="list">
-<li><span class="zh">你好，我们四个人，请问现在还有票吗？</span> Nǐ hǎo, wǒmen sì gè rén, qǐngwèn xiànzài hái yǒu piào ma? — Olá, somos quatro pessoas; com licença, ainda há ingressos agora?</li>
-<li><span class="zh">四张票</span> sì zhāng piào — quatro ingressos (张 é o classificador de coisas planas: bilhetes, folhas)</li>
-</ul>
-  <button class="play" type="button" data-src="audio/04_ingresso.mp3">&#9654; Ouvir 27 s</button>
+  <h3><span class="num">4</span>Fazendo compras<span class="dur">1:29</span></h3>
+  <p class="aulasub">Preço, tamanho, pagamento, recibo</p>
+  <button class="play" type="button" data-src="audio/04_compras.mp3" data-dur="1:29">&#9654; Ouvir</button>
+  <p class="aulaintro">Perguntar o preço, pechinchar de leve, provar e pagar.</p>
+  <div class="tw"><table class="trad cad"><tbody><tr><td class="zh">多少钱？</td><td class="py">Duōshao qián?</td><td>Quanto custa?</td></tr><tr><td class="zh">太贵了。</td><td class="py">Tài guì le.</td><td>Está caro demais.</td></tr><tr><td class="zh">可以便宜一点吗？</td><td class="py">Kěyǐ piányi yīdiǎn ma?</td><td>Pode fazer um pouco mais barato?</td></tr><tr><td class="zh">有大一号吗？</td><td class="py">Yǒu dà yī hào ma?</td><td>Tem um número maior?</td></tr><tr><td class="zh">可以试穿吗？</td><td class="py">Kěyǐ shìchuān ma?</td><td>Posso experimentar?</td></tr><tr><td class="zh">有别的颜色吗？</td><td class="py">Yǒu bié de yánsè ma?</td><td>Tem outra cor?</td></tr><tr><td class="zh">我买了。</td><td class="py">Wǒ mǎi le.</td><td>Vou levar.</td></tr><tr><td class="zh">可以刷信用卡吗？</td><td class="py">Kěyǐ shuā xìnyòngkǎ ma?</td><td>Aceita cartão de crédito?</td></tr><tr><td class="zh">有袋子吗？</td><td class="py">Yǒu dàizi ma?</td><td>Tem sacola?</td></tr><tr><td class="zh">我要收据。</td><td class="py">Wǒ yào shōujù.</td><td>Quero o recibo.</td></tr><tr><td class="zh">可以在哪里退税？</td><td class="py">Kěyǐ zài nǎlǐ tuìshuì?</td><td>Onde posso pedir a devolução de imposto?</td></tr></tbody></table></div>
+</article><article class="aula">
+  <h3><span class="num">5</span>Transporte<span class="dur">1:29</span></h3>
+  <p class="aulasub">Metrô, trem, táxi, endereço</p>
+  <button class="play" type="button" data-src="audio/05_transporte.mp3" data-dur="1:29">&#9654; Ouvir</button>
+  <p class="aulaintro">Metrô, trem e táxi. Para o motorista, o essencial é mostrar o endereço e pedir para parar.</p>
+  <div class="tw"><table class="trad cad"><tbody><tr><td class="zh">地铁站在哪儿？</td><td class="py">Dìtiězhàn zài nǎr?</td><td>Onde fica a estação de metrô?</td></tr><tr><td class="zh">去天安门怎么走？</td><td class="py">Qù Tiān'ānmén zěnme zǒu?</td><td>Como vou para Tiananmen?</td></tr><tr><td class="zh">坐几号线？</td><td class="py">Zuò jǐ hào xiàn?</td><td>Qual linha eu pego?</td></tr><tr><td class="zh">要换乘吗？</td><td class="py">Yào huànchéng ma?</td><td>Preciso trocar de linha?</td></tr><tr><td class="zh">到那里要多久？</td><td class="py">Dào nàlǐ yào duōjiǔ?</td><td>Quanto tempo leva até lá?</td></tr><tr><td class="zh">一张票多少钱？</td><td class="py">Yī zhāng piào duōshao qián?</td><td>Quanto custa um bilhete?</td></tr><tr><td class="zh">请送我到这个地址。</td><td class="py">Qǐng sòng wǒ dào zhège dìzhǐ.</td><td>Por favor, me leve a este endereço.</td></tr><tr><td class="zh">在这里停，谢谢。</td><td class="py">Zài zhèlǐ tíng, xièxie.</td><td>Pare aqui, por favor.</td></tr><tr><td class="zh">打表吗？</td><td class="py">Dǎ biǎo ma?</td><td>Usa o taxímetro?</td></tr><tr><td class="zh">我要去机场。</td><td class="py">Wǒ yào qù jīchǎng.</td><td>Quero ir ao aeroporto.</td></tr></tbody></table></div>
+</article><article class="aula">
+  <h3><span class="num">6</span>Ingressos e passeios<span class="dur">1:30</span></h3>
+  <p class="aulasub">Bilheteria, horário, reserva, saída</p>
+  <button class="play" type="button" data-src="audio/06_ingressos.mp3" data-dur="1:30">&#9654; Ouvir</button>
+  <p class="aulaintro">Na bilheteria e na entrada dos parques. A primeira é a frase que já decoramos.</p>
+  <div class="tw"><table class="trad cad"><tbody><tr><td class="zh">你好，我们四个人，请问现在还有票吗？</td><td class="py">Nǐ hǎo, wǒmen sì gè rén, qǐngwèn xiànzài hái yǒu piào ma?</td><td>Olá, somos quatro — com licença, ainda há ingressos.</td></tr><tr><td class="zh">四张票。</td><td class="py">Sì zhāng piào.</td><td>Quatro ingressos.</td></tr><tr><td class="zh">今天开门吗？</td><td class="py">Jīntiān kāimén ma?</td><td>Abre hoje?</td></tr><tr><td class="zh">几点开门？</td><td class="py">Jǐ diǎn kāimén?</td><td>A que horas abre?</td></tr><tr><td class="zh">要预约吗？</td><td class="py">Yào yùyuē ma?</td><td>Precisa reservar?</td></tr><tr><td class="zh">可以在网上买吗？</td><td class="py">Kěyǐ zài wǎngshàng mǎi ma?</td><td>Dá para comprar online?</td></tr><tr><td class="zh">学生票。</td><td class="py">Xuéshēng piào.</td><td>Ingresso de estudante.</td></tr><tr><td class="zh">有英文讲解器吗？</td><td class="py">Yǒu Yīngwén jiǎngjiěqì ma?</td><td>Tem áudio-guia em inglês?</td></tr><tr><td class="zh">出口在哪儿？</td><td class="py">Chūkǒu zài nǎr?</td><td>Onde fica a saída?</td></tr><tr><td class="zh">有寄存处吗？</td><td class="py">Yǒu jìcún chù ma?</td><td>Tem guarda-volumes?</td></tr></tbody></table></div>
+</article><article class="aula">
+  <h3><span class="num">7</span>Emergência<span class="dur">1:26</span></h3>
+  <p class="aulasub">Saúde, farmácia, polícia, passaporte</p>
+  <button class="play" type="button" data-src="audio/07_emergencia.mp3" data-dur="1:26">&#9654; Ouvir</button>
+  <p class="aulaintro">Para quando algo dá errado. Frases curtas, para falar devagar ou mostrar na tela.</p>
+  <div class="tw"><table class="trad cad"><tbody><tr><td class="zh">帮帮我！</td><td class="py">Bāng bang wǒ!</td><td>Me ajude!</td></tr><tr><td class="zh">我需要看医生。</td><td class="py">Wǒ xūyào kàn yīshēng.</td><td>Preciso ver um médico.</td></tr><tr><td class="zh">最近的医院在哪儿？</td><td class="py">Zuìjìn de yīyuàn zài nǎr?</td><td>Onde fica o hospital mais próximo?</td></tr><tr><td class="zh">最近的药店在哪儿？</td><td class="py">Zuìjìn de yàodiàn zài nǎr?</td><td>Onde fica a farmácia mais próxima?</td></tr><tr><td class="zh">我肚子疼。</td><td class="py">Wǒ dùzi téng.</td><td>Estou com dor de barriga.</td></tr><tr><td class="zh">我发烧。</td><td class="py">Wǒ fāshāo.</td><td>Estou com febre.</td></tr><tr><td class="zh">我对青霉素过敏。</td><td class="py">Wǒ duì qīngméisù guòmǐn.</td><td>Tenho alergia a penicilina.</td></tr><tr><td class="zh">我的护照丢了。</td><td class="py">Wǒ de hùzhào diū le.</td><td>Perdi meu passaporte.</td></tr><tr><td class="zh">请报警。</td><td class="py">Qǐng bào jǐng.</td><td>Chame a polícia.</td></tr><tr><td class="zh">请叫救护车。</td><td class="py">Qǐng jiào jiùhùchē.</td><td>Chame uma ambulância.</td></tr></tbody></table></div>
 </article></div>
   <script>
   (function(){
     var pl = new Audio();
     pl.preload = 'none';
-    function limpar(){ document.querySelectorAll('.aula .play').forEach(function(o){ o.classList.remove('on'); o.innerHTML = '&#9654; Ouvir ' + o.dataset.dur; }); }
+    function limpar(){ document.querySelectorAll('.aula .play').forEach(function(o){ o.classList.remove('on'); o.innerHTML = '&#9654; Ouvir'; }); }
     document.querySelectorAll('.aula .play').forEach(function(b){
-      b.dataset.dur = b.textContent.replace('▶ Ouvir ', '').trim();
       b.addEventListener('click', function(){
         if (pl.src.indexOf(b.dataset.src) > -1 && !pl.paused) { pl.pause(); limpar(); return; }
         limpar(); pl.src = b.dataset.src; pl.play();

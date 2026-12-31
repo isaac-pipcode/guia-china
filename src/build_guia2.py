@@ -167,6 +167,12 @@ table.trad tbody tr:hover td{background:#f4f8fb}
 .aula .list{margin:8px 0 0;padding-left:18px;color:#334155}
 .aula .list li{margin:5px 0}
 .aula .zh{font-size:17px;font-weight:600}
+.aulasub{color:var(--muted);font-size:14px;margin:-2px 0 6px 34px}
+.aulaintro{font-size:14px;color:#334155;margin:10px 0 4px}
+table.trad.cad td{padding:8px 10px;vertical-align:top}
+table.trad.cad td.zh{font-size:17px;font-weight:600;white-space:normal}
+table.trad.cad tbody tr{cursor:default}
+table.trad.cad tbody tr:hover td{background:transparent}
 """
 
 EXTRA_JS = """
@@ -884,61 +890,49 @@ def html_compras():
     return "".join(linhas)
 
 def html_caderno():
-    """Seção 'Caderno de mandarim': quatro lições com botão de play (áudio em audio/*.mp3)."""
-    aulas = [
-        ("1", "Pronúncia — os fonemas que mudam tudo", "3:57", "audio/01_pronuncia.mp3", """
-<ul class="list">
-<li><b>O h do pinyin não é sopro: é língua enrolada.</b> Sem h, a língua vai para a frente, atrás dos dentes de baixo, e o som fica fino.</li>
-<li><b>j</b> = “dj” de dia, sem vibrar <span class="zh">鸡 jī</span> · <b>q</b> = “tch” de tchau, com sopro <span class="zh">七 qī</span> · <b>x</b> = “ch” de xícara, mais fino <span class="zh">西 xī</span></li>
-<li><b>zh</b> = j enrolado <span class="zh">知 zhī</span> · <b>ch</b> = tch enrolado <span class="zh">吃 chī</span> · <b>sh</b> = “sh” do inglês enrolado <span class="zh">师 shī</span></li>
-<li><b>z</b> = “ds” · <b>c</b> = “ts” · <b>s</b> = “s”: <span class="zh">早餐 zǎocān</span> · <span class="zh">套餐 tàocān</span> · <span class="zh">四川 Sìchuān</span></li>
-<li>Depois de z, c, s, zh, ch, sh o <b>i</b> é quase mudo (um zumbido): <span class="zh">知 吃 师 字 次 四</span></li>
-<li>Depois de j, q, x, y o <b>u</b> soa <b>ü</b>: <span class="zh">去 qù</span> · <span class="zh">旅游 lǚyóu</span> · <span class="zh">需要 xūyào</span> · <span class="zh">女儿 nǚ'ér</span></li>
-<li><b>Tons mudam o lugar:</b> 山西 Shānxī ≠ 陕西 Shǎnxī · 西安 Xī'ān · 重庆 Chóngqìng</li>
-<li><b>Cidades:</b> <span class="zh">北京 上海 西安 重庆 张家界 成都 长沙 南京</span></li>
-<li><b>Rua:</b> <span class="zh">车站 chēzhàn</span> · <span class="zh">火车站 huǒchēzhàn</span> · <span class="zh">北京南站</span> · <span class="zh">地铁站 dìtiězhàn</span> · <span class="zh">机场 jīchǎng</span> · <span class="zh">酒店 jiǔdiàn</span> · <span class="zh">洗手间 xǐshǒujiān</span></li>
-<li><b>Frases:</b> <span class="zh">请问，地铁站在哪儿？</span> Qǐngwèn, dìtiězhàn zài nǎr? · <span class="zh">我要去北京南站。</span> Wǒ yào qù Běijīng Nánzhàn.</li>
-</ul>"""),
-        ("2", "Saudações e cortesia", "36 s", "audio/02_saudacoes.mp3", """
-<ul class="list">
-<li><span class="zh">早上好</span> zǎoshang hǎo — bom dia · <span class="zh">下午好</span> xiàwǔ hǎo — boa tarde</li>
-<li><span class="zh">晚上好</span> wǎnshang hǎo — boa noite (ao cumprimentar) · <span class="zh">晚安</span> wǎn'ān — boa noite (só ao se despedir, antes de dormir)</li>
-<li><span class="zh">谢谢</span> xièxie — obrigado · <span class="zh">不客气</span> bù kèqi — de nada</li>
-</ul>"""),
-        ("3", "As frases do Pedro", "37 s", "audio/03_frases.mp3", """
-<ul class="list">
-<li><span class="zh">对不起</span> duìbuqǐ — desculpa / perdão</li>
-<li><span class="zh">借过</span> jièguò — com licença (para passar por alguém) · <span class="zh">请问</span> qǐngwèn — com licença (para perguntar)</li>
-<li><span class="zh">对不起，我不会说中文。</span> duìbuqǐ, wǒ bù huì shuō Zhōngwén — sinto muito, eu não falo chinês</li>
-<li><span class="zh">我叫佩德罗。</span> wǒ jiào Pèidéluó — meu nome é Pedro</li>
-<li><span class="zh">我听不懂。</span> wǒ tīng bu dǒng — eu não entendo</li>
-</ul>"""),
-        ("4", "Pergunta no balcão de ingressos", "27 s", "audio/04_ingresso.mp3", """
-<ul class="list">
-<li><span class="zh">你好，我们四个人，请问现在还有票吗？</span> Nǐ hǎo, wǒmen sì gè rén, qǐngwèn xiànzài hái yǒu piào ma? — Olá, somos quatro pessoas; com licença, ainda há ingressos agora?</li>
-<li><span class="zh">四张票</span> sì zhāng piào — quatro ingressos (张 é o classificador de coisas planas: bilhetes, folhas)</li>
-</ul>"""),
-    ]
+    """Seção 'Caderno de mandarim': capítulos por situação, com botão de play (audio/*.mp3)."""
+    from caderno import CAPITULOS
+    import subprocess
+
+    def dur(fn):
+        try:
+            out = subprocess.run(
+                ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                 "-of", "default=nw=1:nk=1", os.path.join(BASE, "audio", fn)],
+                capture_output=True, text=True).stdout.strip()
+            s = int(float(out))
+            return f"{s // 60}:{s % 60:02d}"
+        except Exception:
+            return ""
+
     cards = []
-    for num, titulo, dur, src, corpo in aulas:
+    for i, c in enumerate(CAPITULOS, 1):
+        if c["itens"]:
+            linhas = "".join(
+                f'<tr><td class="zh">{zh}</td><td class="py">{py}</td><td>{pt}</td></tr>'
+                for zh, py, pt in c["itens"])
+            corpo = f'<div class="tw"><table class="trad cad"><tbody>{linhas}</tbody></table></div>'
+        else:
+            corpo = c["notas"]
+        d = dur(c["audio"])
         cards.append(f"""<article class="aula">
-  <h3><span class="num">{num}</span>{titulo}<span class="dur">{dur}</span></h3>
+  <h3><span class="num">{i}</span>{c['titulo']}<span class="dur">{d}</span></h3>
+  <p class="aulasub">{c['sub']}</p>
+  <button class="play" type="button" data-src="audio/{c['audio']}" data-dur="{d}">&#9654; Ouvir</button>
+  <p class="aulaintro">{c['intro']}</p>
   {corpo}
-  <button class="play" type="button" data-src="{src}">&#9654; Ouvir {dur}</button>
 </article>""")
     return """
 <section role="tabpanel" id="tab-caderno">
-  <h2>Caderno de mandarim<span class="sub">As quatro lições em áudio — toque no play e acompanhe o texto.</span></h2>
-  <p class="fine">O mesmo conteúdo do PDF entregue no grupo (<i>Caderno de Mandarim</i>), com o áudio tocando aqui mesmo.
-  A narração é em português e os exemplos em mandarim.</p>
+  <h2>Caderno de mandarim<span class="sub">Sete situações da viagem, cada uma com o seu áudio — toque no play e acompanhe o texto.</span></h2>
+  <p class="fine">Mesmo conteúdo do PDF <i>Caderno de Mandarim</i>, organizado por situação: hotel, bar, compras, transporte, ingressos, emergência. A narração é em português; as frases, em mandarim.</p>
   <div id="aulas">""" + "".join(cards) + """</div>
   <script>
   (function(){
     var pl = new Audio();
     pl.preload = 'none';
-    function limpar(){ document.querySelectorAll('.aula .play').forEach(function(o){ o.classList.remove('on'); o.innerHTML = '&#9654; Ouvir ' + o.dataset.dur; }); }
+    function limpar(){ document.querySelectorAll('.aula .play').forEach(function(o){ o.classList.remove('on'); o.innerHTML = '&#9654; Ouvir'; }); }
     document.querySelectorAll('.aula .play').forEach(function(b){
-      b.dataset.dur = b.textContent.replace('▶ Ouvir ', '').trim();
       b.addEventListener('click', function(){
         if (pl.src.indexOf(b.dataset.src) > -1 && !pl.paused) { pl.pause(); limpar(); return; }
         limpar(); pl.src = b.dataset.src; pl.play();
