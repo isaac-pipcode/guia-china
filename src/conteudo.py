@@ -20,7 +20,7 @@ def dados_dia():
                     "Tarde livre no hotel: descanso e roupa separada para a noite",
                     "Jantar às 19:00 em Qianmen; depois, a virada jovem — bares da 鼓楼 (Tambor), 798 ou Huaxi LIVE Wukesong (ver Bares e festas); Didi de volta ~¥50"),
                    ("01/01 sex", "8:45 Didi do hostel até 东华门 (Donghuamen); 800 m a pé até o 午门 (Portão da Meridiana) e catraca por volta das 9:20 com o passaporte",
-                    "Eixo central até 乾清宫 (Qianqinggong); 钟表馆 (Zhongbiaoguan, Sala dos Relógios) no 奉先殿 (Fengxiandian), depois 九龙壁 (Jiulongbi) e 珍宝馆 (Zhenbaoguan) no 宁寿宫 (Ningshougong); saída pelo 神武门 (Shenwumen) às 12:30 e almoço em 地安门 (Di'anmen)",
+                    "Eixo central até 乾清宫 (Qianqinggong); 钟表馆 (Zhongbiaoguan, Sala dos Relógios), desde 2019 no 奉先门 (Fengxianmen) sul e não mais no 奉先殿 (Fengxiandian), depois 九龙壁 (Jiulongbi) e 珍宝馆 (Zhenbaoguan) no 宁寿宫 (Ningshougong); saída pelo 神武门 (Shenwumen) às 12:30 e almoço em 地安门 (Di'anmen)",
                     "Linha 8 de 什刹海 (Shichahai) a 前门 (Qianmen), 5 paradas; praça pelo portão 07 às 15:00 (turno 降旗); bandeira às 16:59; jantar na 前门大街 (Qianmen Dajie)"),
                    ("02/01 sáb", "Palácio de Verão às 8:30: a margem do Kunming congelado e a Vista da Neve da colina (¥20)",
                     "Didi de 40 min até o 798 Art District: galerias e café até as 17:30",
