@@ -17,6 +17,8 @@ TOURS = [
      "31/12, o morro atrás do palácio: 万岁门 (Wansui Men), 崇祯自缢处, 五亭, 万春亭, 寿皇殿."),
     ("audiotour_tiananmen", "ttour", None, "Praça Tiananmen",
      "01/01 à tarde, da entrada 07 à descida da bandeira: 正阳门, 纪念碑, 大会堂, 国博, 城楼."),
+    ("audiotour_laterais", "ltour", None, "Os dois salões laterais",
+     "Ao entrar pelo 午门 (Wumen): 武英殿 (Salão Marcial) à direita e 文华殿 (Salão da Literatura) à esquerda."),
 ]
 
 
