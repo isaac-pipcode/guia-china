@@ -277,6 +277,8 @@ table.trad tbody tr:hover td{background:#f4f8fb}
 .play-tudo{background:#8a2c1a;color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;cursor:pointer}
 .play-tudo.on{background:#334155}
 details summary{cursor:pointer;font-size:13.5px;color:#6b5d52;margin-top:4px}
+.mapa-wrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin:14px 0}
+.mapa-wrap svg{width:100%;height:auto;display:block}
 h3.tour-h{font-size:20px;margin:30px 0 2px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 h3.tour-h .dur{font-size:13px;color:var(--muted);font-weight:500}
 .bar h3 .zh{font-weight:600;color:#8a2c1a}
@@ -1190,6 +1192,144 @@ table.trad.cad tbody tr:hover td{background:transparent}
   <h2>Áudio tour<span class="sub">Três passeios narrados, parada por parada, na ordem em que são feitos.</span></h2>
   <p class="fine">Cada faixa fala do que está à sua frente; a ordem dos cartões é a ordem do caminho. Baixem antes de
   entrar: dentro do palácio e na praça a rede é fraca. O player é o mesmo para todas as faixas — um toca por vez.</p>
+  <div class="mapa-wrap">
+    <h3 class="tour-h">Mapa das paradas<span class="dur">números = faixas · setas = caminho</span></h3>
+    <svg class="mapa-eixo" viewBox="0 0 660 950" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa do eixo: Cidade Proibida, Jingshan e Tiananmen" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+  <path d="M0 0 L10 5 L0 10 z" fill="#8a2c1a"/></marker>
+<marker id="seta-j" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+  <path d="M0 0 L10 5 L0 10 z" fill="#1b6b4a"/></marker>
+<marker id="seta-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+  <path d="M0 0 L10 5 L0 10 z" fill="#1f4e79"/></marker>
+</defs>
+<rect x="0" y="0" width="660" height="950" fill="#fdfaf4" rx="14"/>
+<rect x="277" y="488" width="123" height="224" fill="#f6ecdf" stroke="#c9a37a" stroke-width="1.4" rx="8" opacity=".85"/>
+<rect x="335" y="375" width="103" height="91" fill="#e6f1e6" stroke="#1b6b4a" stroke-width="1.4" rx="8" opacity=".85"/>
+<rect x="237" y="750" width="166" height="252" fill="#e7eef6" stroke="#1f4e79" stroke-width="1.4" rx="8" opacity=".85"/>
+<text x="30" y="640" font-size="12" font-weight="700" fill="#8a5a2b" text-anchor="start">故宫 · Cidade Proibida</text>
+<text x="30" y="350" font-size="12" font-weight="700" fill="#1b6b4a" text-anchor="start">景山公园 · Jingshan</text>
+<text x="24" y="800" font-size="12" font-weight="700" fill="#1f4e79" text-anchor="start">天安门广场 · Praça</text>
+<line x1="330" y1="399" x2="330" y2="998" stroke="#ead9c3" stroke-width="3" stroke-dasharray="6 7"/>
+<line x1="331.5" y1="695.7" x2="319.9" y2="655.5" stroke="#8a2c1a" stroke-width="2.4" marker-end="url(#seta)" opacity=".85"/>
+<line x1="319.9" y1="655.5" x2="318.6" y2="613.6" stroke="#8a2c1a" stroke-width="2.4" marker-end="url(#seta)" opacity=".85"/>
+<line x1="318.6" y1="613.6" x2="318.2" y2="601.0" stroke="#8a2c1a" stroke-width="2.4" marker-end="url(#seta)" opacity=".85"/>
+<line x1="318.2" y1="601.0" x2="317.9" y2="589.8" stroke="#8a2c1a" stroke-width="2.4" marker-end="url(#seta)" opacity=".85"/>
+<line x1="317.9" y1="589.8" x2="316.2" y2="551.8" stroke="#8a2c1a" stroke-width="2.4" marker-end="url(#seta)" opacity=".85"/>
+<line x1="316.2" y1="551.8" x2="315.9" y2="544.6" stroke="#8a2c1a" stroke-width="2.4" marker-end="url(#seta)" opacity=".85"/>
+<line x1="315.9" y1="544.6" x2="351.9" y2="557.0" stroke="#8a2c1a" stroke-width="2.4" marker-end="url(#seta)" opacity=".85"/>
+<line x1="351.9" y1="557.0" x2="352.0" y2="562.8" stroke="#8a2c1a" stroke-width="2.4" marker-end="url(#seta)" opacity=".85"/>
+<line x1="352.0" y1="562.8" x2="374.6" y2="587.6" stroke="#8a2c1a" stroke-width="2.4" marker-end="url(#seta)" opacity=".85"/>
+<line x1="374.6" y1="587.6" x2="373.4" y2="555.5" stroke="#8a2c1a" stroke-width="2.4" marker-end="url(#seta)" opacity=".85"/>
+<line x1="373.4" y1="555.5" x2="315.2" y2="521.6" stroke="#8a2c1a" stroke-width="2.4" marker-end="url(#seta)" opacity=".85"/>
+<line x1="315.2" y1="521.6" x2="314.6" y2="504.2" stroke="#8a2c1a" stroke-width="2.4" marker-end="url(#seta)" opacity=".85"/>
+<line x1="424.5" y1="457.3" x2="409.6" y2="427.0" stroke="#1b6b4a" stroke-width="2.4" marker-end="url(#seta-j)" opacity=".85"/>
+<line x1="409.6" y1="427.0" x2="378.1" y2="429.1" stroke="#1b6b4a" stroke-width="2.4" marker-end="url(#seta-j)" opacity=".85"/>
+<line x1="378.1" y1="429.1" x2="363.2" y2="416.1" stroke="#1b6b4a" stroke-width="2.4" marker-end="url(#seta-j)" opacity=".85"/>
+<line x1="363.2" y1="416.1" x2="407.9" y2="385.7" stroke="#1b6b4a" stroke-width="2.4" marker-end="url(#seta-j)" opacity=".85"/>
+<line x1="332.0" y1="975.9" x2="330.7" y2="934.7" stroke="#1f4e79" stroke-width="2.4" marker-end="url(#seta-t)" opacity=".85"/>
+<line x1="330.7" y1="934.7" x2="328.7" y2="889.5" stroke="#1f4e79" stroke-width="2.4" marker-end="url(#seta-t)" opacity=".85"/>
+<line x1="328.7" y1="889.5" x2="326.7" y2="845.9" stroke="#1f4e79" stroke-width="2.4" marker-end="url(#seta-t)" opacity=".85"/>
+<line x1="326.7" y1="845.9" x2="325.0" y2="830.7" stroke="#1f4e79" stroke-width="2.4" marker-end="url(#seta-t)" opacity=".85"/>
+<line x1="325.0" y1="830.7" x2="326.0" y2="799.0" stroke="#1f4e79" stroke-width="2.4" marker-end="url(#seta-t)" opacity=".85"/>
+<circle cx="331.5" cy="695.7" r="9.5" fill="#8a2c1a" stroke="#fff" stroke-width="1.8"/>
+<text x="331.5" y="699.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text>
+<text x="331.5" y="723.7" text-anchor="middle" font-size="11.5" fill="#221c18">午门 Wumen</text>
+<circle cx="319.9" cy="655.5" r="9.5" fill="#8a2c1a" stroke="#fff" stroke-width="1.8"/>
+<text x="319.9" y="659.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">2</text>
+<text x="303.9" y="659.5" text-anchor="end" font-size="11.5" fill="#221c18">太和门 Taihemen</text>
+<circle cx="318.6" cy="613.6" r="9.5" fill="#8a2c1a" stroke="#fff" stroke-width="1.8"/>
+<text x="318.6" y="617.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">3</text>
+<text x="302.6" y="621.6" text-anchor="end" font-size="11.5" fill="#221c18">太和殿 Taihedian</text>
+<circle cx="318.2" cy="601.0" r="9.5" fill="#8a2c1a" stroke="#fff" stroke-width="1.8"/>
+<text x="318.2" y="604.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">4</text>
+<text x="274.2" y="605.0" text-anchor="end" font-size="11.5" fill="#221c18">中和殿</text>
+<circle cx="317.9" cy="589.8" r="9.5" fill="#8a2c1a" stroke="#fff" stroke-width="1.8"/>
+<text x="317.9" y="593.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">5</text>
+<text x="301.9" y="597.8" text-anchor="end" font-size="11.5" fill="#221c18">保和殿</text>
+<circle cx="316.2" cy="551.8" r="9.5" fill="#8a2c1a" stroke="#fff" stroke-width="1.8"/>
+<text x="316.2" y="555.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">6</text>
+<text x="300.2" y="555.8" text-anchor="end" font-size="11.5" fill="#221c18">乾清宫 Qianqinggong</text>
+<circle cx="315.9" cy="544.6" r="9.5" fill="#8a2c1a" stroke="#fff" stroke-width="1.8"/>
+<text x="315.9" y="548.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">7</text>
+<text x="299.9" y="538.6" text-anchor="end" font-size="11.5" fill="#221c18">交泰殿</text>
+<circle cx="351.9" cy="557.0" r="9.5" fill="#8a2c1a" stroke="#fff" stroke-width="1.8"/>
+<text x="351.9" y="560.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">8</text>
+<text x="365.9" y="537.0" text-anchor="start" font-size="11.5" fill="#221c18">钟表馆 Zhongbiaoguan</text>
+<circle cx="352.0" cy="562.8" r="9.5" fill="#8a2c1a" stroke="#fff" stroke-width="1.8"/>
+<text x="352.0" y="566.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">9</text>
+<text x="382.0" y="572.8" text-anchor="start" font-size="11.5" fill="#221c18">东六宫 Dong Liugong</text>
+<circle cx="374.6" cy="587.6" r="9.5" fill="#8a2c1a" stroke="#fff" stroke-width="1.8"/>
+<text x="374.6" y="591.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">10</text>
+<text x="392.6" y="603.6" text-anchor="start" font-size="11.5" fill="#221c18">九龙壁 Jiulongbi</text>
+<circle cx="373.4" cy="555.5" r="9.5" fill="#8a2c1a" stroke="#fff" stroke-width="1.8"/>
+<text x="373.4" y="559.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">11</text>
+<text x="387.4" y="521.5" text-anchor="start" font-size="11.5" fill="#221c18">珍宝馆 Zhenbaoguan</text>
+<circle cx="315.2" cy="521.6" r="9.5" fill="#8a2c1a" stroke="#fff" stroke-width="1.8"/>
+<text x="315.2" y="525.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">12</text>
+<text x="299.2" y="515.6" text-anchor="end" font-size="11.5" fill="#221c18">御花园 Yuhuayuan</text>
+<circle cx="314.6" cy="504.2" r="9.5" fill="#8a2c1a" stroke="#fff" stroke-width="1.8"/>
+<text x="314.6" y="507.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">13</text>
+<text x="298.6" y="490.2" text-anchor="end" font-size="11.5" fill="#221c18">神武门 Shenwumen</text>
+<circle cx="424.5" cy="457.3" r="9.5" fill="#1b6b4a" stroke="#fff" stroke-width="1.8"/>
+<text x="424.5" y="460.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text>
+<text x="424.5" y="483.3" text-anchor="middle" font-size="11.5" fill="#221c18">万岁门 Wansui Men</text>
+<circle cx="409.6" cy="427.0" r="9.5" fill="#1b6b4a" stroke="#fff" stroke-width="1.8"/>
+<text x="409.6" y="430.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">2</text>
+<text x="425.6" y="435.0" text-anchor="start" font-size="11.5" fill="#221c18">崇祯 Chongzhen</text>
+<circle cx="378.1" cy="429.1" r="9.5" fill="#1b6b4a" stroke="#fff" stroke-width="1.8"/>
+<text x="378.1" y="432.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">3</text>
+<text x="362.1" y="435.1" text-anchor="end" font-size="11.5" fill="#221c18">五亭 Wuting</text>
+<circle cx="363.2" cy="416.1" r="9.5" fill="#1b6b4a" stroke="#fff" stroke-width="1.8"/>
+<text x="363.2" y="419.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">4</text>
+<text x="347.2" y="408.1" text-anchor="end" font-size="11.5" fill="#221c18">万春亭 Wanchun Ting</text>
+<circle cx="407.9" cy="385.7" r="9.5" fill="#1b6b4a" stroke="#fff" stroke-width="1.8"/>
+<text x="407.9" y="389.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">5</text>
+<text x="423.9" y="379.7" text-anchor="start" font-size="11.5" fill="#221c18">寿皇殿 Shouhuangdian</text>
+<circle cx="332.0" cy="975.9" r="9.5" fill="#1f4e79" stroke="#fff" stroke-width="1.8"/>
+<text x="332.0" y="979.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text>
+<text x="332.0" y="1001.9" text-anchor="middle" font-size="11.5" fill="#221c18">正阳门 Zhengyangmen</text>
+<circle cx="330.7" cy="934.7" r="9.5" fill="#1f4e79" stroke="#fff" stroke-width="1.8"/>
+<text x="330.7" y="938.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">2</text>
+<text x="314.7" y="930.7" text-anchor="end" font-size="11.5" fill="#221c18">纪念堂 Jiniantang</text>
+<circle cx="328.7" cy="889.5" r="9.5" fill="#1f4e79" stroke="#fff" stroke-width="1.8"/>
+<text x="328.7" y="893.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">3</text>
+<text x="314.7" y="881.5" text-anchor="end" font-size="11.5" fill="#221c18">纪念碑 Jinianbei</text>
+<circle cx="394.5" cy="877.4" r="9.5" fill="#1f4e79" stroke="#fff" stroke-width="1.8"/>
+<text x="394.5" y="881.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">4</text>
+<text x="412.5" y="873.4" text-anchor="start" font-size="11.5" fill="#221c18">国家博物馆 Guobo</text>
+<circle cx="257.9" cy="883.7" r="9.5" fill="#1f4e79" stroke="#fff" stroke-width="1.8"/>
+<text x="257.9" y="887.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">5</text>
+<text x="241.9" y="885.7" text-anchor="end" font-size="11.5" fill="#221c18">人民大会堂</text>
+<circle cx="326.7" cy="845.9" r="9.5" fill="#1f4e79" stroke="#fff" stroke-width="1.8"/>
+<text x="326.7" y="849.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">6</text>
+<text x="344.7" y="851.9" text-anchor="start" font-size="11.5" fill="#221c18">旗杆 Qigan</text>
+<circle cx="325.0" cy="830.7" r="9.5" fill="#1f4e79" stroke="#fff" stroke-width="1.8"/>
+<text x="325.0" y="834.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">7</text>
+<text x="343.0" y="828.7" text-anchor="start" font-size="11.5" fill="#221c18">华表 Huabiao</text>
+<circle cx="326.0" cy="799.0" r="9.5" fill="#1f4e79" stroke="#fff" stroke-width="1.8"/>
+<text x="326.0" y="802.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">8</text>
+<text x="344.0" y="803.0" text-anchor="start" font-size="11.5" fill="#221c18">天安门城楼 Tiananmen</text>
+<circle cx="321.7" cy="765.6" r="9.5" fill="#1f4e79" stroke="#fff" stroke-width="1.8"/>
+<text x="321.7" y="769.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">9</text>
+<text x="339.7" y="769.6" text-anchor="start" font-size="11.5" fill="#221c18">长安街 Chang'an</text>
+<text x="297" y="526" text-anchor="end" font-size="10.5" fill="#6b5d52">↳ almoço 地安门 (Di'anmen), 1,2 km</text>
+<text x="365" y="1013" text-anchor="start" font-size="10.5" fill="#6b5d52">↳ 14:00 linha 8: 什刹海 (Shichahai) → 前门 (Qianmen)</text>
+<text x="365" y="1027" text-anchor="start" font-size="10.5" fill="#6b5d52">entrada portão 07 (sul, oeste)</text>
+<circle cx="26" cy="26" r="8" fill="#8a2c1a"/>
+<text x="40" y="30" font-size="11" font-weight="600" fill="#221c18">Cidade Proibida (01)</text>
+<circle cx="190.0" cy="26" r="8" fill="#1b6b4a"/>
+<text x="204.0" y="30" font-size="11" font-weight="600" fill="#221c18">Parque Jingshan (31/12)</text>
+<circle cx="373.20000000000005" cy="26" r="8" fill="#1f4e79"/>
+<text x="387.20000000000005" y="30" font-size="11" font-weight="600" fill="#221c18">Praça Tiananmen (01)</text>
+<text x="644" y="30" text-anchor="end" font-size="12" font-weight="700" fill="#6b5d52">N ↑</text>
+<line x1="572" y1="920" x2="630" y2="920" stroke="#6b5d52" stroke-width="1.5"/>
+<text x="601" y="914" text-anchor="middle" font-size="10" fill="#6b5d52">300 m</text>
+<text x="20" y="936" font-size="10" fill="#a9906b">中轴线 — eixo central, linha pontilhada</text>
+</svg>
+    <p class="fine">Círculos com número = parada do áudio. Cor vermelha: Cidade Proibida (01/01). Verde: Parque Jingshan
+    (31/12). Azul: praça Tiananmen (01/01). A linha pontilhada é o 中轴线 (eixo central).</p>
+  </div>
   <div class="tour" id="tour-atour">
   <h3 class="tour-h">Cidade Proibida e praça Tiananmen<span class="dur">18 faixas · 14:59</span></h3>
   <p class="fine">01/01, o caminho inteiro: 午门 (Wumen) até a 降旗 (descida da bandeira).</p>

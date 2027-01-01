@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Seção 'Áudio tour' — três passeios narrados: Cidade Proibida (01/01), Jingshan (31/12), Tiananmen (01/01)."""
 import importlib, os, subprocess
+from mapa_eixo import svg_mapa
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -59,6 +60,12 @@ def html_audiotour():
   <h2>Áudio tour<span class="sub">Três passeios narrados, parada por parada, na ordem em que são feitos.</span></h2>
   <p class="fine">Cada faixa fala do que está à sua frente; a ordem dos cartões é a ordem do caminho. Baixem antes de
   entrar: dentro do palácio e na praça a rede é fraca. O player é o mesmo para todas as faixas — um toca por vez.</p>
+  <div class="mapa-wrap">
+    <h3 class="tour-h">Mapa das paradas<span class="dur">números = faixas · setas = caminho</span></h3>
+    """ + svg_mapa() + """
+    <p class="fine">Círculos com número = parada do áudio. Cor vermelha: Cidade Proibida (01/01). Verde: Parque Jingshan
+    (31/12). Azul: praça Tiananmen (01/01). A linha pontilhada é o 中轴线 (eixo central).</p>
+  </div>
   """ + "".join(blocos) + """
   <script>
   (function(){
