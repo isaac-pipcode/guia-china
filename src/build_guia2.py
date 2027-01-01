@@ -10,6 +10,7 @@ import os
 from PIL import Image
 
 from bares import html_bares  # noqa: E402
+from audiotour_html import html_audiotour  # noqa: E402
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # raiz do repo
 IMG = os.path.join(BASE, "img")
@@ -166,9 +167,14 @@ table.trad tbody tr:hover td{background:#f4f8fb}
 .aula .dur{color:var(--muted);font-size:13px;font-weight:500}
 .aula .play{margin-top:10px;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer}
 .aula .play.on{background:var(--ink)}
+.aula .bplay{margin-top:10px;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.aula .bplay.on{background:var(--ink)}
 .aula .list{margin:8px 0 0;padding-left:18px;color:#334155}
 .aula .list li{margin:5px 0}
 .aula .zh{font-size:17px;font-weight:600}
+.play-tudo{background:#8a2c1a;color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;cursor:pointer}
+.play-tudo.on{background:#334155}
+details summary{cursor:pointer;font-size:13.5px;color:#6b5d52;margin-top:4px}
 .bar h3 .zh{font-weight:600;color:#8a2c1a}
 .bmeta{font-size:13.5px;color:#334155;margin:3px 0}
 .bmeta b{color:var(--ink)}
@@ -1234,6 +1240,7 @@ def main():
     <a role="tab" href="#trens" data-tab="trens" aria-selected="false">Trens<span>trechos internos</span></a>
     <a role="tab" href="#hoteis" data-tab="hoteis" aria-selected="false">Hospedagens<span>bairros e valores</span></a>
     <a role="tab" href="#passeios" data-tab="passeios" aria-selected="false">Passeios<span>ingressos e horários</span></a>
+    <a role="tab" href="#audiotour" data-tab="audiotour" aria-selected="false">Áudio tour<span>01/01, parada por parada</span></a>
     <a role="tab" href="#bares" data-tab="bares" aria-selected="false">Bares e festas<span>virada e noite</span></a>
     <a role="tab" href="#mala" data-tab="mala" aria-selected="false">Mala<span>o que levar</span></a>
     <a role="tab" href="#tradutor" data-tab="tradutor" aria-selected="false">Tradutor<span>frases em chinês</span></a>
@@ -1701,6 +1708,8 @@ def main():
     <a href="#" class="btn" id="btn-livre">Traduzir no Google</a>
   </div>
 </section>
+
+{html_audiotour()}
 
 {html_bares()}
 
