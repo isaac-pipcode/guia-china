@@ -13,6 +13,7 @@ def dados_dia():
                     "31/12 é quinta: o concerto do NCPA começa 22:40 no saguão pequeno (¥180–380) ou 23:00 com a badalada da meia-noite (¥280–1080). Ingresso nominal: levar passaporte.",
                     "04/01 é segunda, o dia em que os museus fecham — a Muralha recebe o resto da cidade. O Mubus das 8:00 sai do metrô Dongzhimen C, a 10 min do hotel, por ¥80 ida e volta.",
                     "Agenda de 2 a 6/01 em PDF, pronta para mandar ao grupo: https://isaac-pipcode.github.io/guia-china/docs/Agenda_Pequim_2-6_janeiro.pdf",
+                    "Opções extras de Pequim em PDF: https://isaac-pipcode.github.io/guia-china/docs/Pequim_opcoes_extras.pdf",
                     "Almoço de mercado: no 潘家园 (domingo) as barracas de fora começam a fechar depois do meio-dia — chegue até 12:00. A pista de gelo do 北海 é ¥80 por pessoa, sem hora marcada, e fecha às 17:30. Templo do Céu não pede reserva: bilheteria com passaporte (¥28 o combinado). O Palácio de Verão vende online 1–7 dias antes às 21h (mini-programa 颐和园官方在线购票); na janela também dá, mas em feriado enche. Museu de Ciência: ¥30, 7 dias antes às 18h; os gratuitos (Cinema, Capital, NAMOC) abrem 1–7 dias antes."],
              dias=[("30/12 qua", "Chegada 18:45 em Pequim, imigração e Express do Aeroporto até Dongzhimen",
                     "Check-in e jantar na Gui Jie, a rua de restaurantes que funciona até de madrugada",
