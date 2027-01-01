@@ -277,6 +277,8 @@ table.trad tbody tr:hover td{background:#f4f8fb}
 .play-tudo{background:#8a2c1a;color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;cursor:pointer}
 .play-tudo.on{background:#334155}
 details summary{cursor:pointer;font-size:13.5px;color:#6b5d52;margin-top:4px}
+h3.tour-h{font-size:20px;margin:30px 0 2px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h3.tour-h .dur{font-size:13px;color:var(--muted);font-weight:500}
 .bar h3 .zh{font-weight:600;color:#8a2c1a}
 .bmeta{font-size:13.5px;color:#334155;margin:3px 0}
 .bmeta b{color:var(--ink)}
@@ -1185,94 +1187,187 @@ table.trad.cad tbody tr:hover td{background:transparent}
 
 
 <section role="tabpanel" id="tab-audiotour">
-  <h2>Áudio tour<span class="sub">01/01: Cidade Proibida e praça Tiananmen, parada por parada — 18 faixas, 14:44.</span></h2>
-  <p class="fine">Siga a ordem das faixas na medida em que caminha: cada uma fala do que está à sua frente, do
-  午门 (Wumen) ao 神武门 (Shenwumen), depois o almoço em 地安门 (Di'anmen), a praça e a 降旗 (descida da bandeira).
-  Baixe antes de entrar no palácio — lá dentro a rede é ruim.</p>
-  <p><button class="play-tudo" type="button" data-src="audio/atour_completo.mp3">&#9654; Tocar tudo seguido (14:59)</button></p>
-  <div id="paradas"><article class="aula atour">
+  <h2>Áudio tour<span class="sub">Três passeios narrados, parada por parada, na ordem em que são feitos.</span></h2>
+  <p class="fine">Cada faixa fala do que está à sua frente; a ordem dos cartões é a ordem do caminho. Baixem antes de
+  entrar: dentro do palácio e na praça a rede é fraca. O player é o mesmo para todas as faixas — um toca por vez.</p>
+  <div class="tour" id="tour-atour">
+  <h3 class="tour-h">Cidade Proibida e praça Tiananmen<span class="dur">18 faixas · 14:59</span></h3>
+  <p class="fine">01/01, o caminho inteiro: 午门 (Wumen) até a 降旗 (descida da bandeira).</p>
+  <p><button class="play-tudo" type="button" data-src="audio/atour_completo.mp3"
+     data-idle="&#9654; Tocar tudo seguido (14:59)">&#9654; Tocar tudo seguido (14:59)</button></p>
+  <div class="paradas"><article class="aula atour">
   <h3><span class="num">0</span>Abertura<span class="dur">0:52</span></h3>
-  <button class="bplay" type="button" data-src="audio/atour_00_abertura.mp3" data-dur="0:52">&#9654; Ouvir</button>
+  <button class="bplay" type="button" data-src="audio/atour_00_abertura.mp3">&#9654; Ouvir</button>
   <details><summary>Ler o texto</summary><p class="aulaintro">Bom dia. É primeiro de janeiro de dois mil e vinte e sete, e vocês estão entrando pela porta do norte, o 午门, Wumen, o Portão da Meridiana. Esta é a entrada única da Cidade Proibida, e o passeio todo vai ser para o norte, sem volta. São dezoito faixas curtas: uma para cada parada. Ouçam no ritmo de vocês, parem quando quiserem, e apertem o play na próxima quando chegarem ao ponto. O caminho: os três grandes salões, o 乾清宫, a sala dos relógios, o muro dos nove dragões, a galeria dos tesouros, o jardim imperial, e a saída pelo 神武门, Shenwumen. Depois do almoço, às três da tarde, a praça 天安门 e a descida da bandeira, às dezesseis e cinquenta e nove. Dois avisos práticos: o passaporte é o ingresso de vocês; e o chão de pedra está gelado, então andem devagar nos degraus. Vamos começar.</p></details>
 </article><article class="aula atour">
   <h3><span class="num">1</span>午门 (Wumen)<span class="dur">0:51</span></h3>
-  <button class="bplay" type="button" data-src="audio/atour_01_wumen.mp3" data-dur="0:51">&#9654; Ouvir</button>
+  <button class="bplay" type="button" data-src="audio/atour_01_wumen.mp3">&#9654; Ouvir</button>
   <details><summary>Ler o texto</summary><p class="aulaintro">Vocês estão diante do 午门, Wumen. Esta porta foi construída em mil quatrocentos e vinte, no mesmo ano em que a cidade foi terminada, e tem a forma de um U: ao centro, o corpo da porta, com três passagens; dos lados, duas alas compridas que sobem para o norte, as alas chamadas de 雁翅楼, os pavilhões das asas de ganso. Vistas de cima, as cinco torres parecem um pássaro abrindo as asas. Aqui se celebravam as vitórias militares e se apresentavam os prisioneiros ao trono; e, do lado de fora, era onde se aplicavam as varas nos funcionários que o imperador mandava punir. Passem a catraca com o passaporte e olhem para cima: cinco torres coroam a porta, três no corpo central e duas nas alas. Do outro lado há uma ponte de mármore branco, a 金水河, o rio do ouro, com cinco pontes: a do meio era só do imperador.</p></details>
 </article><article class="aula atour">
   <h3><span class="num">2</span>太和门 (Taihemen)<span class="dur">0:49</span></h3>
-  <button class="bplay" type="button" data-src="audio/atour_02_taihemen.mp3" data-dur="0:49">&#9654; Ouvir</button>
+  <button class="bplay" type="button" data-src="audio/atour_02_taihemen.mp3">&#9654; Ouvir</button>
   <details><summary>Ler o texto</summary><p class="aulaintro">Vocês passaram a ponte e estão no 太和门, Taihemen, o Portão da Harmonia Suprema. Repare nos dois leões de bronze à frente: o da direita, com a pata sobre uma bola, é o macho; o da esquerda, com a pata num filhote, é a fêmea. Os leões guardam a passagem e, em tempos, marcavam a hierarquia de quem podia entrar por qual porta. Este portão foi destruído por um incêndio em mil oitocentos e oitenta e nove e reconstruído no ano seguinte; a estrutura é a mesma. Daqui se vê, ao fundo, o terraço de mármore dos três grandes salões, subindo em três níveis — é o 丹陛, o pavimento imperial. Antes de subir, levantem os olhos: a linha do telhado dourado de 太和殿 contra o céu seco de janeiro é o cartão-postal do lugar. Subam devagar, e não pare no meio da escada: o fluxo de hoje é grande.</p></details>
 </article><article class="aula atour">
   <h3><span class="num">3</span>太和殿 (Taihedian)<span class="dur">1:06</span></h3>
-  <button class="bplay" type="button" data-src="audio/atour_03_taihedian.mp3" data-dur="1:06">&#9654; Ouvir</button>
+  <button class="bplay" type="button" data-src="audio/atour_03_taihedian.mp3">&#9654; Ouvir</button>
   <details><summary>Ler o texto</summary><p class="aulaintro">O 太和殿, Taihedian, a Sala da Harmonia Suprema. Os números: sessenta e quatro metros de largura por trinta e sete de profundidade, vinte e seis metros e noventa de altura, e trinta e cinco metros no total, contando o terraço de mármore de oito metros. Setenta e dois pilares sustentam o teto; seis deles são dragões dourados. É a maior construção de madeira da China, e o atual edifício é o quinto: o primeiro era de mil quatrocentos e vinte, e este, o que vocês estão vendo, foi erguido em mil seiscentos e noventa e sete, depois do quinto incêndio. Olhem para a beira do telhado: há dez animalzinhos alinhados no canto. Nenhum outro prédio da China tem dez; é o privilégio máximo, um deles é o 行什, Xingshi, uma criatura com cara de macaco e asas. Lá dentro, no centro, o trono do dragão sob um dossel redondo, e o piso de tijolos cinzentos que os manuais chamam de tijolo de ouro: é o 金砖, Jīnzhuān, um tijolo liso e escuro, que ressoa. Aqui tomavam posse os imperadores, e aqui vinham os banquetes de ano novo dos vassalos.</p></details>
 </article><article class="aula atour">
   <h3><span class="num">4</span>中和殿 (Zhonghedian)<span class="dur">0:40</span></h3>
-  <button class="bplay" type="button" data-src="audio/atour_04_zhonghedian.mp3" data-dur="0:40">&#9654; Ouvir</button>
+  <button class="bplay" type="button" data-src="audio/atour_04_zhonghedian.mp3">&#9654; Ouvir</button>
   <details><summary>Ler o texto</summary><p class="aulaintro">Atrás do 太和殿, este é o 中和殿, Zhonghedian, a Sala da Harmonia Central. É a menor das três, quadrada, com vinte e um metros de lado e teto em forma de pirâmide. O imperador parava aqui antes de cada cerimônia: vestia o manto, descansava alguns minutos, e recebia os relatórios. Também era aqui que se lia o 玉牒, o registro dos príncipes da casa imperial, e que se examinavam os instrumentos de medida, o 嘉量 e o 日晷, que vocês viram na esplanada: a régua padrão e o relógio de sol. Passe rápido, mas olhe para cima: o piso é polido como espelho, e o nome, harmonia central, é a ideia de que o imperador é o eixo em torno do qual tudo se equilibra.</p></details>
 </article><article class="aula atour">
   <h3><span class="num">5</span>保和殿 (Baohedian)<span class="dur">0:50</span></h3>
-  <button class="bplay" type="button" data-src="audio/atour_05_baohedian.mp3" data-dur="0:50">&#9654; Ouvir</button>
+  <button class="bplay" type="button" data-src="audio/atour_05_baohedian.mp3">&#9654; Ouvir</button>
   <details><summary>Ler o texto</summary><p class="aulaintro">O 保和殿, Baohedian, a Sala da Harmonia Preservada. Fecha o conjunto dos três salões. Nos tempos Ming, aqui se faziam os banquetes; nos Qing, virou a sala dos exames: durante três dias, milhares de candidatos disputavam, neste pátio e sob estas janelas, as vagas de alto funcionário. A prova terminava e o imperador dava a lista. Mas o que vocês devem olhar agora está quase encostado no muro, atrás de vocês: a 云龙石雕, a pedra dos dragões e nuvens, rampa de mármore de dezesseis metros e meio por três, com mais de duzentas toneladas. Ela veio inteira, num trenó de madeira e gelo, puxada por milhares de homens, e é a maior pedra esculpida de um só bloco do palácio. O caminho de vocês continua pelo 乾清门, o portão da purificação celeste, que fica ao norte: passem pela direita.</p></details>
 </article><article class="aula atour">
   <h3><span class="num">6</span>乾清宫 (Qianqinggong)<span class="dur">0:56</span></h3>
-  <button class="bplay" type="button" data-src="audio/atour_06_qianqinggong.mp3" data-dur="0:56">&#9654; Ouvir</button>
+  <button class="bplay" type="button" data-src="audio/atour_06_qianqinggong.mp3">&#9654; Ouvir</button>
   <details><summary>Ler o texto</summary><p class="aulaintro">Este é o 乾清宫, Qianqinggong, o Palácio da Pureza Celeste, onde o imperador morava e despachava. O teto é o mais alto do conjunto interno, e a placa acima do trono diz 正大光明, 'seja justo e transparente'. Foi atrás dessa placa que, a partir de mil setecentos e vinte e dois, os imperadores Qing esconderam o nome do sucessor: escrito em duas cópias, uma guardada por eles, outra atrás da placa. Só depois da morte do imperador o trono era aberto, e os dois papéis comparados. Foi a solução de Yongzheng para nunca mais haver guerra entre irmãos. Reinou aqui, do século quinze ao século dezoito, a maior parte dos imperadores Ming; os Qing preferiram trabalhar no 养心殿, um palácio menor a oeste. As alas laterais que vocês veem em volta eram os apartamentos das imperatrizes e concubinas. Não é sala de museu, é quarto de família: se apressem, o resto do itinerário hoje é grande.</p></details>
 </article><article class="aula atour">
   <h3><span class="num">7</span>交泰殿 (Jiaotaidian) e 坤宁宫 (Kunninggong)<span class="dur">0:38</span></h3>
-  <button class="bplay" type="button" data-src="audio/atour_07_jiaotaidian_kunninggong.mp3" data-dur="0:38">&#9654; Ouvir</button>
+  <button class="bplay" type="button" data-src="audio/atour_07_jiaotaidian_kunninggong.mp3">&#9654; Ouvir</button>
   <details><summary>Ler o texto</summary><p class="aulaintro">Depois do 乾清宫 vêm dois salões pequenos, na mesma linha. O primeiro, 交泰殿, Jiaotaidian, a Sala da União, guardava os vinte e cinco selos do império, e tem dois relógios enormes: uma clepsidra de bronze e um relógio mecânico de mil setecentos e noventa e oito. O segundo, 坤宁宫, Kunninggong, Palácio da Tranquilidade Terrena: foi o quarto nupcial dos Ming, e os Qing o reformaram à moda manchu, com a alcova de casamento e um forno para o sacrifício. As imperatrizes Qing dormiam aqui na noite de núpcias, e depois se mudavam. Saída para o norte, pelo 御花园; se quiserem o 钟表馆, sigam primeiro para leste: é só o que vem agora.</p></details>
 </article><article class="aula atour">
   <h3><span class="num">8</span>钟表馆 (Zhongbiaoguan)<span class="dur">0:53</span></h3>
-  <button class="bplay" type="button" data-src="audio/atour_08_zhongbiaoguan.mp3" data-dur="0:53">&#9654; Ouvir</button>
+  <button class="bplay" type="button" data-src="audio/atour_08_zhongbiaoguan.mp3">&#9654; Ouvir</button>
   <details><summary>Ler o texto</summary><p class="aulaintro">Vocês estão na Sala dos Relógios, 钟表馆, Zhongbiaoguan. Aviso: ela mudou de lugar em dois mil e dezenove e hoje ocupa as casas ao sul do 奉先门, Fengxianmen, o portão da sala dos ancestrais; o 奉先殿 propriamente dita voltou a ser exibida vazia, como era. São oitenta e dois relógios, vinte e um feitos na China, sessenta e um na Europa. O que impressiona é a automação: relógios de mil e setecentos e cinquenta com figuras que escrevem caligrafia chinesa a pincel, ou que tocam flauta, ou puxam um carro com elefantes. O 铜镀金写字人钟, o relógio do escrevente de bronze dourado, é o mais famoso: um autômato sentado redige, sozinho, um poema de ano novo em caracteres de tamanho grosso. A oficina imperial e as casas de Cantão competiam com Londres por essas maravilhas mecânicas. Pare alguns minutos diante dos vidros: o mecanismo gira, as figuras andam.</p></details>
 </article><article class="aula atour">
   <h3><span class="num">9</span>东六宫 (Dong Liugong)<span class="dur">0:34</span></h3>
-  <button class="bplay" type="button" data-src="audio/atour_09_dongliugong.mp3" data-dur="0:34">&#9654; Ouvir</button>
+  <button class="bplay" type="button" data-src="audio/atour_09_dongliugong.mp3">&#9654; Ouvir</button>
   <details><summary>Ler o texto</summary><p class="aulaintro">Agora, a caminho do canto nordeste, vocês atravessam os 东六宫, Dong Liugong, os Seis Palácios do Leste: seis pátios iguais, um ao lado do outro, onde moravam as imperatrizes e concubinas. O 景仁宫, Jingren Gong, é o primeiro; o 延禧宫, Yanxi Gong, famoso por um pavilhão de vidro que nunca ficou pronto, está fechado desde o fim de dois mil e vinte e seis, para obras. Entre um pátio e outro, reparem nas árvores e nas janelas de papel: são os quartos domésticos da corte, sem cerimônia e sem luxo. Saídas por trás levam ao 九龙壁, adiante.</p></details>
 </article><article class="aula atour">
   <h3><span class="num">10</span>九龙壁 (Jiulongbi)<span class="dur">0:50</span></h3>
-  <button class="bplay" type="button" data-src="audio/atour_10_jiulongbi.mp3" data-dur="0:50">&#9654; Ouvir</button>
+  <button class="bplay" type="button" data-src="audio/atour_10_jiulongbi.mp3">&#9654; Ouvir</button>
   <details><summary>Ler o texto</summary><p class="aulaintro">Aqui está o 九龙壁, Jiulongbi, o Muro dos Nove Dragões. Foi feito em mil setecentos e setenta e dois, quando Qianlong reformou este canto do palácio como sua aposentadoria — é um muro de proteção, o 影壁, Yingbi, que fecha a entrada do complexo 宁寿宫, Ningshougong. Mede vinte e nove metros e quatrocentos de comprimento, três metros e meio de altura, e é feito de duzentas e setenta peças de cerâmica vidrada, cada dragão montado nuvem por nuvem. Agora um segredo: procurem, contando do leste, o terceiro dragão branco. A barriga dele é de madeira, não de cerâmica — o boato diz que a peça quebrou na fornada e o artesão a substituiu às pressas, escondida sob tinta branca. O muro faz trio com os de Datong e de Beihai, os três mais famosos da China; vocês vão ver o de Datong numa semana.</p></details>
 </article><article class="aula atour">
   <h3><span class="num">11</span>珍宝馆 (Zhenbaoguan) e 宁寿宫 (Ningshougong)<span class="dur">1:01</span></h3>
-  <button class="bplay" type="button" data-src="audio/atour_11_zhenbaoguan.mp3" data-dur="1:01">&#9654; Ouvir</button>
+  <button class="bplay" type="button" data-src="audio/atour_11_zhenbaoguan.mp3">&#9654; Ouvir</button>
   <details><summary>Ler o texto</summary><p class="aulaintro">Vocês entraram na Galeria dos Tesouros, 珍宝馆, Zhenbaoguan, que ocupa o complexo 宁寿宫, Ningshougong, a aposentadoria que Qianlong construiu para si entre mil setecentos e setenta e dois e setenta e sete. É uma Cidade Proibida em miniatura: 皇极殿, o Salão da Supremacia Imperial, imita o 太和殿; o 乐寿堂, Leshoutang, é o antigo dormitório. E é aqui, no 乐寿堂, que está a peça mais impossível do lugar: a 大禹治水图玉山, Zài Yǔ Zhì Shuǐ Tú Yùshān, a montanha de jade com a lenda do Grande Yu controlando as águas. Dois metros e vinte e quatro de altura, cinco toneladas, todas de um único bloco de jade extraído em Xinjiang, a três mil quilômetros daqui, e esculpida em Yangzhou entre mil setecentos e oitenta e um e oitenta e sete. Foram seis anos de trabalho, com centenas de trabalhadores. Olhem também o 畅音阁, Changyinge, o teatro de três andares de cujas trapas se suspendiam os atores; e, na saída, o 珍妃井, o poço onde teriam empurrado a preferida do imperador em mil novecentos. Calma: aqui não se corre.</p></details>
 </article><article class="aula atour">
   <h3><span class="num">12</span>御花园 (Yuhuayuan)<span class="dur">0:40</span></h3>
-  <button class="bplay" type="button" data-src="audio/atour_12_yuhuayuan.mp3" data-dur="0:40">&#9654; Ouvir</button>
+  <button class="bplay" type="button" data-src="audio/atour_12_yuhuayuan.mp3">&#9654; Ouvir</button>
   <details><summary>Ler o texto</summary><p class="aulaintro">Vocês saíram para o 御花园, Yuhuayuan, o Jardim Imperial: doze mil metros quadrados entre os aposentos e o portão norte. É o último respiro antes da saída e foi feito para um homem só. O pavilhão 钦安殿, no eixo, guarda o templo taoísta dos imperadores Ming, e atrás dele a colina artificial 堆秀山, 'a montanha que mostra a beleza', com uma gruta e uma torre de vigilância. Mas o que todos param para ver é o casal de ciprestes entrelaçados, o 连理柏, que se acredita datar da dinastia Ming e simboliza o amor eterno entre duas árvores. A pedra do chão é o 花街铺石: seixos coloridos formados em desenhos de cavalos, dragões e pavões. Cuidado com o gelo nas bordas.</p></details>
 </article><article class="aula atour">
   <h3><span class="num">13</span>神武门 (Shenwumen)<span class="dur">0:38</span></h3>
-  <button class="bplay" type="button" data-src="audio/atour_13_shenwumen.mp3" data-dur="0:38">&#9654; Ouvir</button>
+  <button class="bplay" type="button" data-src="audio/atour_13_shenwumen.mp3">&#9654; Ouvir</button>
   <details><summary>Ler o texto</summary><p class="aulaintro">Aqui é o 神武门, Shenwumen, o Portão da Divina Pujança: a saída do palácio para o norte. Em mil novecentos e vinte e cinco, no dia dez de outubro, foi aqui que se abriu o 故宫博物院, o Museu do Palácio, depois que o último imperador, Puyi, deixou estas salas em dois mil e vinte e quatro. O museu tem cerca de um milhão de objetos no acervo, dos selos de jade aos relógios que vocês acabaram de ver. Olhem para trás antes de sair: o nome 神武 significa 'espírito do norte', e o portão fecha a linha do eixo. Vocês agora vão a pé até o 地安门, Di'anmen, para almoçar: é o quarteirão do 河沿肉饼... — não. O almoço é no 姚记炒肝, Yaoji Chaogan, na 鼓楼东大街. Vamos.</p></details>
 </article><article class="aula atour">
   <h3><span class="num">14</span>地安门 (Di'anmen) — almoço<span class="dur">0:40</span></h3>
-  <button class="bplay" type="button" data-src="audio/atour_14_dianmen.mp3" data-dur="0:40">&#9654; Ouvir</button>
+  <button class="bplay" type="button" data-src="audio/atour_14_dianmen.mp3">&#9654; Ouvir</button>
   <details><summary>Ler o texto</summary><p class="aulaintro">Em sete minutos a pé vocês chegam ao 地安门, Di'anmen. Este nome era de um portão da cidade imperial que foi demolido em mil novecentos e cinquenta e quatro; hoje é o nome do bairro, entre o palácio e o 鼓楼, o Tambor. O almoço é no 姚记炒肝, Yaoji Chaogan: 炒肝, chaogan, literalmente 'fígado frito', é uma tigela de fígado e intestino de porco em caldo espesso com amido, comido com 包子, pãozinho no vapor. É comida de trabalhador, custa uns trinta e cinco yuan, e não tem nenhuma cerimônia. Depois de comer, desçam a pé até a estação 什刹海, Shichahai, e peguem a linha oito: cinco paradas até 前门, Qianmen. Mais tarde, voltamos ao áudio para a praça.</p></details>
 </article><article class="aula atour">
   <h3><span class="num">15</span>前门 (Qianmen) e a praça<span class="dur">0:55</span></h3>
-  <button class="bplay" type="button" data-src="audio/atour_15_qianmen.mp3" data-dur="0:55">&#9654; Ouvir</button>
+  <button class="bplay" type="button" data-src="audio/atour_15_qianmen.mp3">&#9654; Ouvir</button>
   <details><summary>Ler o texto</summary><p class="aulaintro">Vocês chegaram ao 前门, Qianmen, o portão da frente, também chamado 正阳门. Aqui foi o portão sul do muro interno; hoje é o acesso à praça. A praça 天安门, Tiananmen, mede oitocentos e oitenta metros de norte a sul e quinhentos de leste a oeste — quarenta e quatro hectares, o tamanho de sessenta campos de futebol. É o centro do país desde primeiro de outubro de mil novecentos e quarenta e nove, quando aqui se realizou a fundação da República Popular. À frente, no eixo, o mastro da bandeira: trinta e dois metros e seis totais, erguido no lugar do primeiro, feito de tubos de água em mil novecentos e quarenta e nove. À direita, oeste, o 人民大会堂: construído em dez meses, em mil novecentos e cinquenta e nove, com o auditório de dez mil lugares; à esquerda, leste, o 国家博物馆, com mais de um milhão e quatrocentos mil objetos. Hoje é dia de festa: a praça estará cheia. Andem com o passaporte à mão.</p></details>
 </article><article class="aula atour">
   <h3><span class="num">16</span>人民英雄纪念碑 (Monumento aos Heróis do Povo)<span class="dur">0:50</span></h3>
-  <button class="bplay" type="button" data-src="audio/atour_16_jinianbei.mp3" data-dur="0:50">&#9654; Ouvir</button>
+  <button class="bplay" type="button" data-src="audio/atour_16_jinianbei.mp3">&#9654; Ouvir</button>
   <details><summary>Ler o texto</summary><p class="aulaintro">No meio da praça, este obelisco é o 人民英雄纪念碑, Renmin Yingxiong Jinianbei, o Monumento aos Heróis do Povo. Trinta e sete metros e noventa e quatro de altura, dezessete mil blocos de granito e mármore branco, desenhado por Liang Sicheng e Lin Huiyin e construído entre mil novecentos e cinquenta e dois e cinquenta e oito. A inscrição em dourado, da mão de Mao Tsé-tung, diz: 'Heróis do povo, imortais'. Na base, dez relevos de mármore contam a história do século dezenove e vinte: a destruição do ópio em 1839, o levante de Taiping, a revolta dos Boxers, o movimento de 1919, a Longa Marcha. Nas laterais, as chamas eternas. Olhem os relevos de baixo para cima: é o melhor museu de escultura ao ar livre da cidade, e é grátis.</p></details>
 </article><article class="aula atour">
   <h3><span class="num">17</span>A descida da bandeira, 16:59<span class="dur">0:53</span></h3>
-  <button class="bplay" type="button" data-src="audio/atour_17_jiangqi.mp3" data-dur="0:53">&#9654; Ouvir</button>
+  <button class="bplay" type="button" data-src="audio/atour_17_jiangqi.mp3">&#9654; Ouvir</button>
   <details><summary>Ler o texto</summary><p class="aulaintro">Agora a parte que vocês vieram ver às dezesseis e cinquenta e nove: a 降旗, Jiangqi, a descida da bandeira. Hoje o sol se põe às dezesseis e cinquenta e nove, e a cerimônia é sempre no minuto exato do pôr do sol. A guarda imperial sai do 天安门, o portão dourado ao norte, em coluna: a bandeira é levada por um oficial, os soldados fazem o percurso até o mastro, em passo cadenciado, e a bandeira desce devagar, dobrada em três conforme o protocolo: primeiro o canto, depois as dobras, e o pavilhão é entregue ao comandante. Ficam dois minutos em silêncio, e o public para de falar. Não tentem filmar por cima das cabeças: a área é estreita e há uma linha de isolamento. Estejam na frente desde as dezesseis e quarenta. Depois, a praça esvazia rápido: sigam para a 前门大街, Qianmen Dajie, para jantar. Fim do passeio. Bom ano novo.</p></details>
 </article></div>
+</div><div class="tour" id="tour-jtour">
+  <h3 class="tour-h">Parque Jingshan<span class="dur">8 faixas · 6:02</span></h3>
+  <p class="fine">31/12, o morro atrás do palácio: 万岁门 (Wansui Men), 崇祯自缢处, 五亭, 万春亭, 寿皇殿.</p>
+  <p><button class="play-tudo" type="button" data-src="audio/jtour_completo.mp3"
+     data-idle="&#9654; Tocar tudo seguido (6:02)">&#9654; Tocar tudo seguido (6:02)</button></p>
+  <div class="paradas"><article class="aula atour">
+  <h3><span class="num">0</span>Abertura — 景山公园 (Jingshan Gongyuan)<span class="dur">0:37</span></h3>
+  <button class="bplay" type="button" data-src="audio/jtour_00_abertura.mp3">&#9654; Ouvir</button>
+  <details><summary>Ler o texto</summary><p class="aulaintro">Trinta e um de dezembro. Vocês estão no 景山公园, Jingshan Gongyuan, o Parque do Monte da Vista, o morro que fica imediatamente ao norte da Cidade Proibida. Ele tem quarenta e cinco metros e setenta de altura — não é muito, mas é o ponto mais alto de todo o eixo central de Pequim, e por isso a vista daqui é a mais famosa da cidade. O parque tem vinte e três hectares, custa dois yuan e abre das seis e meia da manhã às oito da noite. A subida leva quinze minutos e não tem mistério. Esta é a faixa de abertura: são oito paradas, uma por ponto, e vocês podem ouvir enquanto caminham.</p></details>
+</article><article class="aula atour">
+  <h3><span class="num">1</span>万岁门 (Wansui Men) e 绮望楼 (Qiwanglou)<span class="dur">0:42</span></h3>
+  <button class="bplay" type="button" data-src="audio/jtour_01_wansuimen.mp3">&#9654; Ouvir</button>
+  <details><summary>Ler o texto</summary><p class="aulaintro">Vocês entraram pelo 万岁门, Wansui Men, o Portão dos Dez Mil Anos, na face sul. O nome é o antigo nome do morro, 万岁山, Wansui Shan: em chinês, dez mil anos é o pedido de longevidade que se fazia ao imperador. À esquerda de quem sobe está o 绮望楼, Qiwanglou, o Pavilhão da Vista Deslumbrante, construído em mil setecentos e cinquenta, um sobrado de dois andares com terraço de mármore. No século dezoito, este prédio servia de escola: aqui estudavam os filhos das famílias manchus das oito bandeiras, e o pavilhão era também lugar de culto a Confúcio. Hoje tem exposição. Do terraço se vê o telhado do portão e, atrás, a linha da Cidade Proibida. Subam pela esquerda.</p></details>
+</article><article class="aula atour">
+  <h3><span class="num">2</span>崇祯自缢处 (Chongzhen Ziyichu)<span class="dur">0:49</span></h3>
+  <button class="bplay" type="button" data-src="audio/jtour_02_chongzhen.mp3">&#9654; Ouvir</button>
+  <details><summary>Ler o texto</summary><p class="aulaintro">Na encosta leste há uma árvore só, cercada por uma plataforma de pedra. É o 崇祯自缢处, Chongzhen Ziyichu, o lugar onde, segundo a tradição, se enforcou o último imperador Ming. A data: vinte e cinco de abril de mil seiscentos e quarenta e quatro. Naquele dia as forças de Li Zicheng entraram em Pequim; Zhu Youjian, o imperador Chongzhen, mandou as mulheres da corte se matarem, tentou fugir e não achou saída, e subiu este morro. A árvore original virou lenda: os Qing a chamaram de 罪槐, 'a árvore culpada', e a prenderam com correntes, para que os príncipes descessem dos cavalos ao passar. Aquela árvore morreu; a que está aqui foi replantada em mil novecentos e noventa e seis, mas o lugar e a placa continuam. É o lado mais trágico de duas mil e catorze anos de império.</p></details>
+</article><article class="aula atour">
+  <h3><span class="num">3</span>五亭 (Wuting) — as cinco pavilhões<span class="dur">0:45</span></h3>
+  <button class="bplay" type="button" data-src="audio/jtour_03_wuting.mp3">&#9654; Ouvir</button>
+  <details><summary>Ler o texto</summary><p class="aulaintro">A encosta é coroada por cinco pavilhões alinhados na crista, os 五亭, Wuting, todos de mil setecentos e cinquenta, ano em que Qianlong reformou o parque. De leste para oeste: o 周赏亭, Zhoushangting; o 观妙亭, Guanmiaoting; o 万春亭, Wanchun Ting, no centro; o 辑芳亭, Jifangting; e o 富览亭, Fulanting. Cada um guardava uma estátua de cobre dourado de um dos cinco budas das cinco direções — e cada um tem uma forma diferente: dois são redondos, dois octogonais, o do centro é quadrado de três camadas. Em mil novecentos, na Guerra das Oito Nações, tropas estrangeiras subiram o morro e levaram quatro dos cinco budas; o quinto foi destruído depois. O que vocês veem hoje no 万春亭 foi refundido em mil novecentos e noventa e oito. Só a vista compensa.</p></details>
+</article><article class="aula atour">
+  <h3><span class="num">4</span>万春亭 (Wanchun Ting) — o topo<span class="dur">0:47</span></h3>
+  <button class="bplay" type="button" data-src="audio/jtour_04_wanchunting.mp3">&#9654; Ouvir</button>
+  <details><summary>Ler o texto</summary><p class="aulaintro">Vocês estão no 万春亭, Wanchun Ting, o Pavilhão das Dez Mil Primaveras, no topo: quarenta e cinco metros e setenta sobre o nível da cidade, o ponto mais alto do eixo. Aqui está, oficialmente, o centro geográfico de Pequim — e é a rampa de visão de toda a cidade: para o sul, o oceano de telhados dourados da Cidade Proibida, com o 正阳门, Zhengyangmen, ao fundo; para o oeste, o lago 北海, Beihai, e a estupa branca; para o norte, a linha reta da 地安门大街, Di'anmen, até o 鼓楼, Gulou, e o 钟楼, Zhonglou, o Tambor e o Sino; para o leste, os torres de vidro de 国贸, Guomao. O pavilhão é quadrado, de três camadas, com telhado pontiagudo — o único dos cinco nesse formato. Aquele ponto marrom no chão, agora: é o marco do eixo. Hoje custou dois yuan e trezentos degraus.</p></details>
+</article><article class="aula atour">
+  <h3><span class="num">5</span>中轴线 (Zhong Zhou Xian) — o eixo de Pequim<span class="dur">0:46</span></h3>
+  <button class="bplay" type="button" data-src="audio/jtour_05_zhongzhouzhan.mp3">&#9654; Ouvir</button>
+  <details><summary>Ler o texto</summary><p class="aulaintro">O que vocês estão vendo é o motivo de o 景山 existir onde existe: o 中轴线, eixo central de Pequim. Uma linha de sete quilômetros e oito, do 钟鼓楼, o tambor e o sino, no norte, até o 永定门, Yongdingmen, no sul, passando pela Cidade Proibida, a praça 天安门, o 毛主席纪念堂 e o 前门. É a coluna vertebral da cidade desde aproximadamente o século treze, e foi feita para saber-se que existe um centro do mundo. O 景山 é o ponto mais alto dessa linha — é dezessete metros mais alto que o terraço da Cidade Proibida. Em julho de dois mil e vinte e quatro, a UNESCO inscreveu a 'Beijing Central Axis' na lista do patrimônio mundial, e o texto do dossiê cita exatamente este morro. Se vocês quiserem, desçam pelo lado leste: dá para ver as torres de esquina do palácio e o fosso congelado.</p></details>
+</article><article class="aula atour">
+  <h3><span class="num">6</span>寿皇殿 (Shouhuangdian) — o salão dos ancestrais<span class="dur">0:45</span></h3>
+  <button class="bplay" type="button" data-src="audio/jtour_06_shouhuangdian.mp3">&#9654; Ouvir</button>
+  <details><summary>Ler o texto</summary><p class="aulaintro">Do lado norte, fora do eixo do morro, está o 寿皇殿, Shouhuangdian, o Salão da Longevidade Imperial: um complexo de templos que Qianlong reconstruiu em mil setecentos e quarenta e nove, exatamente na linha do eixo. É aqui que os Qing guardavam os retratos e as tábuas dos oito imperadores de Kangxi a Guangxu — as visitas do imperador à cidade passavam por aqui, e as cerimônias de fim de ano e de aniversário se faziam nesta sala. O edifício é de nove vãos, telhado duplo de cerâmica amarela, com terraço de mármore. Ficou fechado por décadas, restaurado e reaberto em dois mil e dezoito; hoje tem uma exposição sobre o eixo central e fecha às segundas. Vale a visita: é o menos frequentado dos grandes salões da cidade.</p></details>
+</article><article class="aula atour">
+  <h3><span class="num">7</span>煤山 (Meishan) — o monte de carvão<span class="dur">0:41</span></h3>
+  <button class="bplay" type="button" data-src="audio/jtour_07_meishan.mp3">&#9654; Ouvir</button>
+  <details><summary>Ler o texto</summary><p class="aulaintro">Para terminar, a origem do nome mais antigo: 煤山, Meishan, 'monte de carvão'. A tradição diz que esta colina nasceu das terras escavadas quando se abriram os fossos e os lagos do palácio, no século quinze — e que os mongóis da dinastia Yuan já guardavam aqui o carvão para o inverno, daí o apelido. O nome 景山, 'montanha da vista', só veio em mil seiscentos e cinquenta e cinco, com os Qing: 景 em chinês antigo quer dizer 'alto, grandioso', como nos versos do Livro das Odes. Saída: vocês vão descer pelo portão norte, caminhar cinco minutos até a 地安门, Di'anmen, e comer ali. Se tiverem tempo, o 什刹海, Shichahai, o lago, fica bem ao lado. Fim do passeio.</p></details>
+</article></div>
+</div><div class="tour" id="tour-ttour">
+  <h3 class="tour-h">Praça Tiananmen<span class="dur">11 faixas · 8:01</span></h3>
+  <p class="fine">01/01 à tarde, da entrada 07 à descida da bandeira: 正阳门, 纪念碑, 大会堂, 国博, 城楼.</p>
+  <p><button class="play-tudo" type="button" data-src="audio/ttour_completo.mp3"
+     data-idle="&#9654; Tocar tudo seguido (8:01)">&#9654; Tocar tudo seguido (8:01)</button></p>
+  <div class="paradas"><article class="aula atour">
+  <h3><span class="num">0</span>Abertura — 天安门广场 (Tiananmen Guangchang)<span class="dur">0:42</span></h3>
+  <button class="bplay" type="button" data-src="audio/ttour_00_abertura.mp3">&#9654; Ouvir</button>
+  <details><summary>Ler o texto</summary><p class="aulaintro">Boa tarde. É primeiro de janeiro de dois mil e vinte e sete, e vocês acabaram de entrar na praça 天安门广场, Tiananmen Guangchang, pelo portão de acesso sul, o número sete. A praça mede oitocentos e oitenta metros de norte a sul e quinhentos de leste a oeste — quarenta e quatro hectares. É o centro simbólico do país e o quilômetro zero do eixo de Pequim. São onze faixas: o portão do sul, o memorial de Mao, o monumento, o museu, o grande salão, o mastro, as colunas de mármore, a torre do portão, a avenida e, para fechar, a descida da bandeira às dezesseis e cinquenta e nove. Andem devagar: aqui só existe o que os olhos alcançam, e a escala é a mensagem.</p></details>
+</article><article class="aula atour">
+  <h3><span class="num">1</span>正阳门 (Zhengyangmen) — o portão da frente<span class="dur">0:39</span></h3>
+  <button class="bplay" type="button" data-src="audio/ttour_01_zhengyangmen.mp3">&#9654; Ouvir</button>
+  <details><summary>Ler o texto</summary><p class="aulaintro">Olhando para o sul, atrás de vocês: aquela torre é o 正阳门, Zhengyangmen, o Portão da Luz do Meio-dia, que todos chamam de 前门, Qianmen, 'o portão da frente'. É de mil quatrocentos e dezenove, o antigo portão sul do muro interno da cidade, e a maior das nove portas do muro de Pequim. A torre da frente, a que tem as flechas, o 箭楼, Jianlou, foi acrescentada em mil quatrocentos e trinta e nove. No morro 景山, ontem, vocês viram o mesmo ponto: essa linha reta entre o tambor, o palácio, a praça e este portão é o eixo. Hoje, a rua atrás do portão, a 前门大街, Qianmen Dajie, é a rua restaurada de lojas e restaurantes onde vocês vão jantar.</p></details>
+</article><article class="aula atour">
+  <h3><span class="num">2</span>毛主席纪念堂 (Mao Zhuxi Jiniantang)<span class="dur">0:40</span></h3>
+  <button class="bplay" type="button" data-src="audio/ttour_02_jiniantang.mp3">&#9654; Ouvir</button>
+  <details><summary>Ler o texto</summary><p class="aulaintro">O prédio baixo e quadrado no centro da praça, com colunas de granito, é o 毛主席纪念堂, Mao Zhuxi Jiniantang, o Salão do Presidente Mao. Construído em dez meses, entre novembro de mil novecentos e setenta e seis e agosto do ano seguinte, aberto no primeiro aniversário da morte de Mao: trinta e três mil oitocentos e sessenta e sete metros quadrados, quarenta e quatro colunas e uma esplanada. No interior, o corpo embalsamado de Mao Tsé-tung, num salão de cristal. A entrada é gratuita, mas só de manhã, e as filas começam antes do amanhecer. A praça à sua frente é o eixo: o memorial é o último ponto do caminho cerimonial, no lado sul.</p></details>
+</article><article class="aula atour">
+  <h3><span class="num">3</span>人民英雄纪念碑 (Renmin Yingxiong Jinianbei)<span class="dur">0:50</span></h3>
+  <button class="bplay" type="button" data-src="audio/ttour_03_jinianbei.mp3">&#9654; Ouvir</button>
+  <details><summary>Ler o texto</summary><p class="aulaintro">O obelisco de granito claro no centro é o 人民英雄纪念碑, Renmin Yingxiong Jinianbei, o Monumento aos Heróis do Povo. Trinta e sete metros e noventa e quatro de altura, uma base de sessenta e um por cinquenta metros, dezessete mil blocos de pedra, desenhado por Liang Sicheng e Lin Huiyin, mulher dele e arquiteta, e terminado em mil novecentos e cinquenta e oito. Na face norte, em dourado, está escrito 人民英雄永垂不朽: 'os heróis do povo são imortais', na caligrafia de Mao. Na base, dez relevos contam a história: a destruição do ópio em mil oitocentos e trinta e nove, a revolta de Taiping, a dos Boxers, o movimento de quatro de maio, a Longa Marcha. É a melhor escultura ao ar livre da China moderna, feita com a pedra de Qingdao, mais clara que o granito do chão. Rodem a base uma vez, em silêncio.</p></details>
+</article><article class="aula atour">
+  <h3><span class="num">4</span>国家博物馆 (Guojia Bowuguan)<span class="dur">0:43</span></h3>
+  <button class="bplay" type="button" data-src="audio/ttour_04_guobo.mp3">&#9654; Ouvir</button>
+  <details><summary>Ler o texto</summary><p class="aulaintro">Do lado leste, o edifício comprido com uma fachada de colunas é o 国家博物馆, Guojia Bowuguan, o Museu Nacional. Ele nasceu em dois mil e três da fusão do Museu de História da China com o Museu da Revolução Chinesa; o prédio atual, inaugurado em dois mil e onze, tem cento e oitenta e oito mil metros quadrados, quarenta e oito salas, e é a maior construção de um único edifício de museu do mundo. O acervo passa de um milhão e quatrocentos mil objetos: bronzes rituais, jades, a coleção de moedas, os barcos, os documentos da fundação da República Popular. Se vocês tiverem uma hora livre em Pequim, é o museu que mais rende — e é grátis. Hoje, com a fila da praça, ficamos só na fachada.</p></details>
+</article><article class="aula atour">
+  <h3><span class="num">5</span>人民大会堂 (Renmin Dahuitang)<span class="dur">0:43</span></h3>
+  <button class="bplay" type="button" data-src="audio/ttour_05_dahuitang.mp3">&#9654; Ouvir</button>
+  <details><summary>Ler o texto</summary><p class="aulaintro">Do lado oeste, o bloco com o grande pórtico e a bandeira é o 人民大会堂, Renmin Dahuitang, o Grande Salão do Povo. Foi construído em dez meses, entre setembro de mil novecentos e cinquenta e oito e setembro do ano seguinte, um dos dez grandes edifícios do décimo aniversário da República; tem cento e setenta e um mil e oitocentos metros quadrados e o auditório principal, o 万人大会堂, com dez mil lugares. Aqui se reúne, todo mês de março, o Congresso Nacional do Povo, e aqui o primeiro-ministro recebe a imprensa. As salas de províncias e a fachada de doze colunas de mármore branco foram feitas de propósito para caber a escala da praça. Se quiserem, há visitas guiadas, mas só com reserva e documento.</p></details>
+</article><article class="aula atour">
+  <h3><span class="num">6</span>旗杆 (Qigan) — o mastro da bandeira<span class="dur">0:39</span></h3>
+  <button class="bplay" type="button" data-src="audio/ttour_06_qigan.mp3">&#9654; Ouvir</button>
+  <details><summary>Ler o texto</summary><p class="aulaintro">Este é o 旗杆, Qigan, o mastro da bandeira, no norte da praça, a trinta metros do portão. Setenta e dois metros e seis de comprimento, de aço, erguido em mil novecentos e noventa e um — antes dele, o primeiro mastro, o de dezenove de setembro de mil novecentos e quarenta e nove, era de quatro tubos de água soldados, com vinte e dois metros e meio. A guarda sai do 天安门 todas as manhãs e hasteia a bandeira, e todas as tardes a desce. Aqui, o número e a data importam: a cerimônia hoje é às dezesseis e cinquenta e nove, no instante do pôr do sol. Peguem lugar perto deste ponto de trinta minutos antes; porque logo vão cercar.</p></details>
+</article><article class="aula atour">
+  <h3><span class="num">7</span>华表 (Huabiao) e 金水桥 (Jinshuiqiao)<span class="dur">0:37</span></h3>
+  <button class="bplay" type="button" data-src="audio/ttour_07_huabiao.mp3">&#9654; Ouvir</button>
+  <details><summary>Ler o texto</summary><p class="aulaintro">Diante do portão, um par de colunas de mármore branco, esculpidas com dragões e nuvens, com uma criatura sentada no topo: são os 华表, Huabiao, colunas ornamentais que já existiam nos palácios desde a Dinastia Han. A criatura é o 望天吼, 'aquele que olha o céu', e dizem que serve para avisar o imperador quando ele se desvia do bom governo. A seguir, as cinco pontes de mármore, 金水桥, Jinshuiqiao, sobre o rio artificial 金水河, o Rio da Água Dourada: a do meio era exclusiva do imperador; a dos lados, dos altos funcionários; as outras duas, do povo. Repare nos leões de pedra na base da ponte central.</p></details>
+</article><article class="aula atour">
+  <h3><span class="num">8</span>天安门城楼 (Tiananmen Chenglou)<span class="dur">0:58</span></h3>
+  <button class="bplay" type="button" data-src="audio/ttour_08_chenglou.mp3">&#9654; Ouvir</button>
+  <details><summary>Ler o texto</summary><p class="aulaintro">Agora olhem para cima: o 天安门城楼, Tiananmen Chenglou, a torre do Portão da Paz Celestial. Começada em mil quatrocentos e dezessete, terminada em mil quatrocentos e vinte pelo arquiteto 蒯祥, Kuai Xiang, chamava-se 承天门, 'o portão que recebe o céu'; em mil seiscentos e cinquenta e um recebeu o nome atual. O conjunto tem trinta e quatro metros e setenta de altura, a base é de tijolo vermelho com cinco arcos, o do meio só do imperador; a torre em cima é de nove vãos de frente e cinco de fundo, o 九五, e é coberta de telhas de cerâmica amarela. A torre que vocês veem hoje não é a original: em mil novecentos e sessenta e nove a estrutura de madeira estava condenada, e ela foi desmontada e reconstruída em segredo, em quase um ano, e a nova ficou oitenta e três centímetros mais alta. Na fachada, o retrato de Mao Tsé-tung; nos lados, as duas inscrições: 'viva a República Popular da China' e 'viva a grande unidade dos povos do mundo'.</p></details>
+</article><article class="aula atour">
+  <h3><span class="num">9</span>长安街 (Chang'an Jie) — a avenida<span class="dur">0:33</span></h3>
+  <button class="bplay" type="button" data-src="audio/ttour_09_changan.mp3">&#9654; Ouvir</button>
+  <details><summary>Ler o texto</summary><p class="aulaintro">A faixa de asfalto atrás de vocês, com carros passando, é a 长安街, Chang'an Jie, a Avenida da Paz Perpétua, que corta a cidade de leste a oeste. É a rua que cruza o eixo exatamente aqui, e o cruzamento faz o símbolo da cidade: a linha do poder, norte-sul, contra a linha do comércio e do movimento. Do outro lado da avenida está o 故宫, a Cidade Proibida; à esquerda fica a 王府井, Wangfujing, a rua comercial onde vocês compraram os casacos; à direita, o 西单, Xidan. À noite, a avenida é iluminada e o trânsito não para.</p></details>
+</article><article class="aula atour">
+  <h3><span class="num">10</span>降旗 (Jiangqi) — a descida da bandeira<span class="dur">0:42</span></h3>
+  <button class="bplay" type="button" data-src="audio/ttour_10_jiangqi.mp3">&#9654; Ouvir</button>
+  <details><summary>Ler o texto</summary><p class="aulaintro">Dezesseis e cinquenta e nove: 降旗, Jiangqi. A guarda sai do 天安门 em formação, com passo cadenciado, atravessa a avenida e chega ao mastro; a bandeira desce devagar, é dobrada em três e entregue. Tudo dura uns cinco minutos, e há um silêncio estranho numa praça de quarenta e quatro hectares. O protocolo é antigo: desde mil novecentos e quarenta e nove, a bandeira é hasteada ao amanhecer e baixada ao pôr do sol — hoje às dezesseis e cinquenta e nove, em ponto, seja qual for o dia. Não empurrem, não tentem passar o cordão. Depois de baixada, a praça começa a esvaziar. Sigam para o sul, para a 前门大街, Qianmen Dajie: jantar. Foi um bom primeiro de janeiro.</p></details>
+</article></div>
+</div>
   <script>
   (function(){
     var pl = new Audio(); pl.preload = 'none';
-    function limpar(){ document.querySelectorAll('#tab-audiotour .bplay, #tab-audiotour .play-tudo').forEach(function(o){ o.classList.remove('on'); o.innerHTML = o.classList.contains('play-tudo') ? '&#9654; Tocar tudo seguido (14:59)' : '&#9654; Ouvir'; }); }
-    document.querySelectorAll('#tab-audiotour .bplay, #tab-audiotour .play-tudo').forEach(function(b){
+    var btns = document.querySelectorAll('#tab-audiotour .bplay, #tab-audiotour .play-tudo');
+    function limpar(){ btns.forEach(function(o){ o.classList.remove('on'); o.innerHTML = o.dataset.idle; }); }
+    btns.forEach(function(b){
+      if (!b.dataset.idle) b.dataset.idle = '&#9654; Ouvir';
       b.addEventListener('click', function(){
         if (pl.src.indexOf(b.dataset.src) > -1 && !pl.paused) { pl.pause(); limpar(); return; }
         limpar(); pl.src = b.dataset.src; pl.play();
-        b.classList.add('on');
-        b.innerHTML = b.classList.contains('play-tudo') ? '&#10074;&#10074; Pausar' : '&#10074;&#10074; Pausar';
+        b.classList.add('on'); b.innerHTML = '&#10074;&#10074; Pausar';
       });
     });
     pl.addEventListener('ended', limpar);

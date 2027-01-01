@@ -1,13 +1,22 @@
 # -*- coding: utf-8 -*-
-"""Seção 'Áudio tour' — Cidade Proibida e praça Tiananmen, 01/01."""
-import os, subprocess
-from audiotour import PARADAS
+"""Seção 'Áudio tour' — três passeios narrados: Cidade Proibida (01/01), Jingshan (31/12), Tiananmen (01/01)."""
+import importlib, os, subprocess
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SLUG = {"00": "abertura", "01": "wumen", "02": "taihemen", "03": "taihedian", "04": "zhonghedian",
-        "05": "baohedian", "06": "qianqinggong", "07": "jiaotaidian_kunninggong", "08": "zhongbiaoguan",
-        "09": "dongliugong", "10": "jiulongbi", "11": "zhenbaoguan", "12": "yuhuayuan",
-        "13": "shenwumen", "14": "dianmen", "15": "qianmen", "16": "jinianbei", "17": "jiangqi"}
+
+SLUG0 = {"00": "abertura", "01": "wumen", "02": "taihemen", "03": "taihedian", "04": "zhonghedian",
+         "05": "baohedian", "06": "qianqinggong", "07": "jiaotaidian_kunninggong", "08": "zhongbiaoguan",
+         "09": "dongliugong", "10": "jiulongbi", "11": "zhenbaoguan", "12": "yuhuayuan",
+         "13": "shenwumen", "14": "dianmen", "15": "qianmen", "16": "jinianbei", "17": "jiangqi"}
+
+TOURS = [
+    ("audiotour", "atour", SLUG0, "Cidade Proibida e praça Tiananmen",
+     "01/01, o caminho inteiro: 午门 (Wumen) até a 降旗 (descida da bandeira)."),
+    ("audiotour_jingshan", "jtour", None, "Parque Jingshan",
+     "31/12, o morro atrás do palácio: 万岁门 (Wansui Men), 崇祯自缢处, 五亭, 万春亭, 寿皇殿."),
+    ("audiotour_tiananmen", "ttour", None, "Praça Tiananmen",
+     "01/01 à tarde, da entrada 07 à descida da bandeira: 正阳门, 纪念碑, 大会堂, 国博, 城楼."),
+]
 
 
 def _dur(fn):
@@ -22,34 +31,46 @@ def _dur(fn):
 
 
 def html_audiotour():
-    cards = []
-    for p in PARADAS:
-        fn = f"atour_{p['id']}_{SLUG[p['id']]}.mp3"
-        d = _dur(fn)
-        cards.append(f"""<article class="aula atour">
-  <h3><span class="num">{p['id'].lstrip('0') or '0'}</span>{p['titulo']}<span class="dur">{d}</span></h3>
-  <button class="bplay" type="button" data-src="audio/{fn}" data-dur="{d}">&#9654; Ouvir</button>
+    blocos = []
+    for modname, prefix, slugmap, titulo, sub in TOURS:
+        mod = importlib.import_module(modname)
+        cards = []
+        for p in mod.PARADAS:
+            slug = p.get("slug") or slugmap[p["id"]]
+            fn = f"{prefix}_{p['id']}_{slug}.mp3"
+            d = _dur(fn)
+            num = p["id"].lstrip("0") or "0"
+            cards.append(f"""<article class="aula atour">
+  <h3><span class="num">{num}</span>{p['titulo']}<span class="dur">{d}</span></h3>
+  <button class="bplay" type="button" data-src="audio/{fn}">&#9654; Ouvir</button>
   <details><summary>Ler o texto</summary><p class="aulaintro">{p['texto']}</p></details>
 </article>""")
-    total = _dur("atour_completo.mp3")
+        tot = _dur(f"{prefix}_completo.mp3")
+        n = len(mod.PARADAS)
+        blocos.append(f"""<div class="tour" id="tour-{prefix}">
+  <h3 class="tour-h">{titulo}<span class="dur">{n} faixas · {tot}</span></h3>
+  <p class="fine">{sub}</p>
+  <p><button class="play-tudo" type="button" data-src="audio/{prefix}_completo.mp3"
+     data-idle="&#9654; Tocar tudo seguido ({tot})">&#9654; Tocar tudo seguido ({tot})</button></p>
+  <div class="paradas">{''.join(cards)}</div>
+</div>""")
     return """
 <section role="tabpanel" id="tab-audiotour">
-  <h2>Áudio tour<span class="sub">01/01: Cidade Proibida e praça Tiananmen, parada por parada — 18 faixas, 14:44.</span></h2>
-  <p class="fine">Siga a ordem das faixas na medida em que caminha: cada uma fala do que está à sua frente, do
-  午门 (Wumen) ao 神武门 (Shenwumen), depois o almoço em 地安门 (Di'anmen), a praça e a 降旗 (descida da bandeira).
-  Baixe antes de entrar no palácio — lá dentro a rede é ruim.</p>
-  <p><button class="play-tudo" type="button" data-src="audio/atour_completo.mp3">&#9654; Tocar tudo seguido (""" + total + """)</button></p>
-  <div id="paradas">""" + "".join(cards) + """</div>
+  <h2>Áudio tour<span class="sub">Três passeios narrados, parada por parada, na ordem em que são feitos.</span></h2>
+  <p class="fine">Cada faixa fala do que está à sua frente; a ordem dos cartões é a ordem do caminho. Baixem antes de
+  entrar: dentro do palácio e na praça a rede é fraca. O player é o mesmo para todas as faixas — um toca por vez.</p>
+  """ + "".join(blocos) + """
   <script>
   (function(){
     var pl = new Audio(); pl.preload = 'none';
-    function limpar(){ document.querySelectorAll('#tab-audiotour .bplay, #tab-audiotour .play-tudo').forEach(function(o){ o.classList.remove('on'); o.innerHTML = o.classList.contains('play-tudo') ? '&#9654; Tocar tudo seguido (""" + total + """)' : '&#9654; Ouvir'; }); }
-    document.querySelectorAll('#tab-audiotour .bplay, #tab-audiotour .play-tudo').forEach(function(b){
+    var btns = document.querySelectorAll('#tab-audiotour .bplay, #tab-audiotour .play-tudo');
+    function limpar(){ btns.forEach(function(o){ o.classList.remove('on'); o.innerHTML = o.dataset.idle; }); }
+    btns.forEach(function(b){
+      if (!b.dataset.idle) b.dataset.idle = '&#9654; Ouvir';
       b.addEventListener('click', function(){
         if (pl.src.indexOf(b.dataset.src) > -1 && !pl.paused) { pl.pause(); limpar(); return; }
         limpar(); pl.src = b.dataset.src; pl.play();
-        b.classList.add('on');
-        b.innerHTML = b.classList.contains('play-tudo') ? '&#10074;&#10074; Pausar' : '&#10074;&#10074; Pausar';
+        b.classList.add('on'); b.innerHTML = '&#10074;&#10074; Pausar';
       });
     });
     pl.addEventListener('ended', limpar);

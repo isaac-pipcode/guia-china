@@ -175,6 +175,8 @@ table.trad tbody tr:hover td{background:#f4f8fb}
 .play-tudo{background:#8a2c1a;color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;cursor:pointer}
 .play-tudo.on{background:#334155}
 details summary{cursor:pointer;font-size:13.5px;color:#6b5d52;margin-top:4px}
+h3.tour-h{font-size:20px;margin:30px 0 2px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h3.tour-h .dur{font-size:13px;color:var(--muted);font-weight:500}
 .bar h3 .zh{font-weight:600;color:#8a2c1a}
 .bmeta{font-size:13.5px;color:#334155;margin:3px 0}
 .bmeta b{color:var(--ink)}
