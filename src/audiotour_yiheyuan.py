@@ -175,7 +175,7 @@ PARADAS = [
   "pintado nos tons rituais e com a inscrição em placa. As escadas, os terraços e as árvores foram desenhados para a "
   "subida: a cada lance, a vista do lago muda, e o visitante é convidado a parar. "
   "Seguimos para cima, para o 佛香阁.")),
-    dict(id="08", slug="foxiangge", titulo="佛香阁 (Foxiang Ge) — o sino de 41 metros",
+    dict(id="08", slug="foxiangge", titulo="佛香阁 (Foxiang Ge) — o pavilhão de 41 metros",
          texto=(
   "Esta é a imagem do parque: o 佛香阁, Foxiang Ge, o Pavilhão da Fragrância do Buda. Quarenta e um metros de altura, "
   "planta octogonal, três andares e quatro níveis de beirais, sobre uma plataforma de pedra de vinte metros — o que "
