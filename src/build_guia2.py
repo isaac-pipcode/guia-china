@@ -177,6 +177,18 @@ table.trad tbody tr:hover td{background:#f4f8fb}
 details summary{cursor:pointer;font-size:13.5px;color:#6b5d52;margin-top:4px}
 .mapa-wrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin:14px 0}
 .mapa-wrap svg{width:100%;height:auto;display:block}
+.atour-menu{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0 6px}
+@media(min-width:640px){.atour-menu{grid-template-columns:1fr 1fr}}
+.amitem{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"num tt" "num sub" "num meta";gap:2px 12px;
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.amitem:hover{border-color:var(--accent)}
+.amnum{grid-area:num;width:34px;height:34px;border-radius:999px;background:var(--accent-soft);color:var(--accent);
+  font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.amtt{grid-area:tt;font-weight:700;font-size:16px;line-height:1.2}
+.ammeta{grid-area:meta;font-size:12.5px;color:var(--muted)}
+.amsub{grid-area:sub;font-size:12.5px;color:#6b5d52}
+h3.tour-h .up{margin-left:auto;font-size:12.5px;font-weight:500;color:var(--muted);text-decoration:none}
+.tour{scroll-margin-top:80px}
 h3.tour-h{font-size:20px;margin:30px 0 2px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 h3.tour-h .dur{font-size:13px;color:var(--muted);font-weight:500}
 .bar h3 .zh{font-weight:600;color:#8a2c1a}
